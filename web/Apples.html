@@ -1,0 +1,1721 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melons to Melons</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍎</text></svg>">
+  <style>
+    :root {
+      --bg: #203b40;
+      --src: #2f4e53;
+      --str: #37636a;
+      --txt: #fff8ef;
+      --mut: #d3e1df;
+      --line: #50605f;
+      --acc: #ff974b;
+      --shd: 10px 20px 60px #0716194d;
+      --rad: 24px;
+    }
+
+    html { font-size: 110%; min-height: 100%; }
+
+    [data-t="light"] {
+      --bg: #e9eee7;
+      --src: #f5f8f3;
+      --str: #fff;
+      --txt: #17231b;
+      --mut: #607064;
+      --line: #c7d0c8;
+      --acc: #63bd46;
+      --shd: 10px 20px 60px #28582a4d;
+    }
+
+    [data-t="dark"] {
+      --bg: #111318;
+      --src: #1c1f28;
+      --str: #202430;
+      --txt: #f4f5f7;
+      --mut: #a5aab7;
+      --line: #3f424b;
+      --acc: #62c7b2;
+      --shd: 10px 20px 60px #1113184d;
+    }
+
+    [data-t="mlt"] {
+      --bg: #cfe9e5;
+      --src: #fff8ee;
+      --str: #fff;
+      --txt: #3d2920;
+      --mut: #866b5d;
+      --line: #cdbeb5;
+      --acc: #f28a3d;
+      --shd: 10px 20px 60px #974f204d;
+    }
+
+    [data-t="mdk"] {
+      --bg: #203b40;
+      --src: #2f4e53;
+      --str: #37636a;
+      --txt: #fff8ef;
+      --mut: #d3e1df;
+      --line: #50605f;
+      --acc: #ff974b;
+      --shd: 10px 20px 60px #0716194d;
+    }
+
+    [data-t="crim"] {
+      --bg: #17090f;
+      --src: #340d1d;
+      --str: #671b37;
+      --txt: #fff3f6;
+      --mut: #d8a8b8;
+      --line: #7f334d;
+      --acc: #ff4f7b;
+      --shd: 10px 20px 60px #ff174f4d;
+    }
+
+    [data-t="nebu"] {
+      --bg: #110d1f;
+      --src: #261641;
+      --str: #51318a;
+      --txt: #f8f2ff;
+      --mut: #c4aedc;
+      --line: #765b99;
+      --acc: #c783ff;
+      --shd: 10px 20px 60px #a94dff4d;
+    }
+
+    [data-t="burn"] {
+      --bg: #000;
+      --src: #080808;
+      --str: #111;
+      --txt: #fff;
+      --mut: #bcbcbc;
+      --line: #aaaaaa;
+      --acc: #fff;
+      --shd: 10px 20px 60px #3333334d;
+    }
+
+    [data-t="wmln"] {
+      --bg: #fdebed;
+      --src: #fff6f7;
+      --str: #ffffff;
+      --txt: #3a1219;
+      --mut: #8c525c;
+      --line: #ebbec5;
+      --acc: #e63956;
+      --shd: 10px 20px 60px #a8203838;
+    }
+
+    [data-t="hdew"] {
+      --bg: #122112;
+      --src: #1c331c;
+      --str: #284728;
+      --txt: #f2fce8;
+      --mut: #b5d4a6;
+      --line: #436940;
+      --acc: #9ce635;
+      --shd: 10px 20px 60px #07120666;
+    }
+
+    [data-t="aura"] {
+      --bg: #fff;
+      --src: #f0f0f0;
+      --str: #fff;
+      --txt: #000;
+      --mut: #888;
+      --line: #000;
+      --acc: #000;
+      --shd: 10px 20px 60px #0000004d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--txt);
+      background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .4s ease, color .4s ease;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      content: "";
+      background: radial-gradient(circle at 50% -10%, var(--acc) 0, var(--bg) 60rem);
+      opacity: .25;
+    }
+
+    body::after {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      content: "";
+      background: #000;
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+
+    body.vot::after { opacity: .48; }
+
+    .ptcls {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ptc {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .24;
+      filter: blur(2px);
+      will-change: transform;
+      animation: flt var(--d, 22s) ease-in-out var(--dl, 0s) infinite alternate;
+    }
+
+    .ptc.r {
+      background: radial-gradient(circle at 35% 35%, #ff758f, #e63956 68%, #9e1932);
+    }
+
+    .ptc.g {
+      background: radial-gradient(circle at 35% 35%, #c5ff6b, #82d629 68%, #4b8f12);
+    }
+
+    @keyframes flt {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(var(--tx, 45px), var(--ty, -65px), 0) scale(1.08); }
+      100% { transform: translate3d(calc(var(--tx, 45px) * -0.7), calc(var(--ty, -65px) * -0.8), 0) scale(.94); }
+    }
+
+    button, input, select { font: inherit; color: inherit; }
+    select option { background: var(--src); color: var(--txt); }
+    [hidden] { display: none !important; }
+
+    .shll {
+      position: relative;
+      z-index: 2;
+      width: min(920px, calc(100% - 2rem));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: clamp(1.2rem, 3.5vw, 2.5rem) 0 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .shll.top { justify-content: flex-start; }
+
+    .hero {
+      position: relative;
+      padding: clamp(1.7rem, 4vw, 2.8rem);
+      overflow: hidden;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background: var(--src);
+      box-shadow: var(--shd);
+      backdrop-filter: blur(20px);
+      animation: rise .6s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .hero::after {
+      position: absolute;
+      width: 15rem;
+      height: 15rem;
+      top: -9rem;
+      right: -4rem;
+      content: "";
+      border-radius: 50%;
+      background: var(--acc);
+      opacity: .14;
+      filter: blur(10px);
+    }
+
+    .brnd {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: .65rem;
+      margin: 0;
+      font-size: clamp(1.85rem, 5vw, 3.1rem);
+      letter-spacing: -.02em;
+    }
+
+    .mln {
+      display: grid;
+      width: 1.15em;
+      height: 1.15em;
+      place-items: center;
+      font-size: .8em;
+      border-radius: 30% 55% 34% 58%;
+      background: var(--acc);
+      box-shadow: 0 0 0 .12em var(--acc);
+      transform: rotate(-10deg);
+      animation: bob 4s ease-in-out infinite;
+    }
+
+    .mred { color: #ff4d6d; }
+    .mgrn { color: #8ce62e; }
+
+    .intr {
+      max-width: 540px;
+      margin: .85rem auto 0;
+      color: var(--mut);
+      font-size: .96rem;
+      line-height: 1.55;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+      width: min(340px, 100%);
+      margin: 1.75rem auto 0;
+    }
+
+    .mbtn {
+      width: 100%;
+      padding: .95rem 1.3rem;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px #00000024;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+
+    .mbtn:hover, .mbtn:focus-visible { transform: translateY(-3px); outline: none; }
+    .mbtn:disabled { opacity: .42; cursor: not-allowed; transform: none; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.1rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+      padding: 1.35rem;
+      border: 1px solid var(--line);
+      border-radius: var(--rad);
+      background: var(--src);
+      box-shadow: 0 12px 35px #0000001f;
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+      animation: rise .5s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .card:nth-child(2) { animation-delay: .06s; }
+    .card:hover { border-color: var(--acc); }
+
+    .card h2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: -.01em;
+    }
+
+    .mut { color: var(--mut); font-size: .88rem; line-height: 1.5; margin: 0; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .28rem .7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--str);
+      color: var(--acc);
+      font-size: .76rem;
+      font-weight: 600;
+    }
+
+    .act {
+      padding: .62rem 1.05rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: .9rem;
+      font-weight: 600;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+
+    .act:hover, .act:focus-visible { transform: translateY(-2px); outline: none; }
+    .act:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .bpri { background: var(--acc); color: var(--bg); border-color: var(--acc); }
+    .bsec { background: var(--str); }
+    .bsec:hover { border-color: var(--acc); color: var(--acc); }
+    .bghs { background: transparent; color: var(--mut); }
+    .bghs:hover { color: var(--txt); border-color: var(--acc); }
+
+    .inp {
+      flex: 1;
+      min-width: 0;
+      padding: .62rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg);
+      transition: border-color .2s ease;
+    }
+
+    .inp:focus { outline: none; border-color: var(--acc); }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    #plst {
+      max-height: 21.2rem;
+      overflow-y: auto;
+      padding-right: .2rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .6rem;
+      padding: .5rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--str);
+      font-size: .88rem;
+    }
+
+    .item .inp { padding: .35rem .6rem; border-radius: 10px; font-size: .88rem; }
+
+    .del {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      cursor: pointer;
+      padding: .2rem .4rem;
+      border-radius: 8px;
+    }
+
+    .del:hover { color: var(--acc); }
+
+    .dd { position: relative; }
+
+    .ddm {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + .4rem);
+      z-index: 12;
+      max-height: 13rem;
+      overflow-y: auto;
+      padding: .45rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--str);
+      box-shadow: var(--shd);
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+    }
+
+    .ddo {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .45rem .6rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: .86rem;
+    }
+
+    .ddo:hover { background: var(--src); }
+    .ddo input { accent-color: var(--acc); width: 1rem; height: 1rem; }
+
+    .topb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: .9rem;
+    }
+
+    .scr {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      justify-content: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .38rem .8rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--src);
+      font-size: .84rem;
+      font-weight: 600;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .chip.actp {
+      box-shadow: 0 0 0 2px var(--pc, var(--acc));
+      transform: scale(1.04);
+    }
+
+    .dot {
+      width: .68rem;
+      height: .68rem;
+      border-radius: 50%;
+      background: var(--pc, var(--acc));
+      flex-shrink: 0;
+    }
+
+    .hdew {
+      position: relative;
+      padding: 1.55rem 1.6rem;
+      border: 2px solid #82d629;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #275222, #173315);
+      color: #f4ffeb;
+      box-shadow: 0 14px 36px #07140659;
+      text-align: center;
+      margin-top: 1rem;
+      animation: rise .45s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .hdew h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 4.2vw, 2.2rem);
+      letter-spacing: -.02em;
+    }
+
+    .stage {
+      margin-top: 1.1rem;
+      padding: clamp(1.25rem, 3vw, 1.8rem);
+      border: 2px solid var(--pc, var(--line));
+      border-radius: 28px;
+      background: var(--src);
+      box-shadow: var(--shd);
+      text-align: center;
+      transition: border-color .3s ease;
+    }
+
+    .pbdg {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .35rem .9rem;
+      border-radius: 999px;
+      background: var(--pc, var(--acc));
+      color: #111318;
+      font-size: .86rem;
+      font-weight: 800;
+      margin-bottom: .5rem;
+    }
+
+    .hand {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: .85rem;
+      margin: 1.2rem 0;
+      text-align: left;
+    }
+
+    .wmln {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 7.2rem;
+      padding: 1rem;
+      border: 2px solid #e64560;
+      border-radius: 20px;
+      background: linear-gradient(155deg, #521422, #2d0a12);
+      color: #fff5f7;
+      font-weight: 700;
+      font-size: .95rem;
+      line-height: 1.35;
+      cursor: pointer;
+      box-shadow: 0 8px 22px #26060d4d;
+      animation: rise .35s cubic-bezier(.2, .8, .2, 1) both;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .wmln:hover, .wmln:focus-visible {
+      transform: translateY(-4px) rotate(-.6deg);
+      border-color: #ff8599;
+      outline: none;
+    }
+
+    .wmln.sel {
+      border-color: #9ce635;
+      box-shadow: 0 0 0 3px #9ce63566, 0 12px 26px #0000004d;
+      transform: translateY(-5px);
+    }
+
+    .wmln .vtag {
+      display: inline-block;
+      margin-top: .75rem;
+      font-size: .72rem;
+      font-weight: 700;
+      color: #ffb3c1;
+    }
+
+    .resg {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: .85rem;
+      margin: 1.15rem 0;
+      text-align: left;
+    }
+
+    .lock { padding: 1.8rem .75rem; }
+    .lock h3 { margin: .35rem 0 .45rem; font-size: 1.55rem; }
+
+    .big {
+      padding: .9rem 1.8rem;
+      font-size: 1.02rem;
+      border-radius: 18px;
+      margin-top: .75rem;
+    }
+
+    .mdl {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: #00000073;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+    }
+
+    .mdl.show { opacity: 1; pointer-events: auto; }
+
+    .box {
+      width: min(440px, 100%);
+      padding: 1.6rem;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--str);
+      box-shadow: var(--shd);
+      transform: translateY(10px) scale(.97);
+      transition: transform .2s ease;
+    }
+
+    .mdl.show .box { transform: translateY(0) scale(1); }
+    .box h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+
+    .tst {
+      position: fixed;
+      top: 1.25rem;
+      left: 50%;
+      z-index: 25;
+      padding: .65rem 1.15rem;
+      border: 1px solid var(--acc);
+      border-radius: 999px;
+      background: var(--str);
+      box-shadow: var(--shd);
+      font-size: .86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -12px);
+      transition: opacity .22s ease, transform .22s ease;
+    }
+
+    .tst.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .pnl {
+      width: min(460px, 100%);
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--str);
+      box-shadow: var(--shd);
+      transform: translateY(10px) scale(.97);
+      transition: transform .2s ease;
+    }
+
+    .mdl.show .pnl { transform: translateY(0) scale(1); }
+    .pnl h2 { margin: 0 0 .9rem; font-size: 1.15rem; }
+    .set { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .78rem 0; border-top: 1px solid var(--line); font-size: .9rem; }
+    .ctl { display: flex; align-items: center; gap: .35rem; min-width: 0; }
+
+    select, .abtn {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: .42rem .55rem;
+      background: var(--src);
+      cursor: pointer;
+    }
+
+    select { min-width: 0; max-width: 10.5rem; }
+    .abtn { padding: .42rem .58rem; line-height: 1; transition: color .15s, border-color .15s; }
+    .abtn:hover, .abtn:focus-visible { color: var(--acc); border-color: var(--acc); outline: none; }
+
+    .swch { position: relative; width: 2.8rem; height: 1.55rem; flex-shrink: 0; }
+    .swch input { width: 0; height: 0; opacity: 0; }
+    .sld { position: absolute; inset: 0; border-radius: 2rem; background: var(--mut); cursor: pointer; transition: .25s; }
+    .sld::before { position: absolute; width: 1.15rem; height: 1.15rem; left: .2rem; bottom: .2rem; content: ""; border-radius: 50%; background: var(--bg); transition: .25s; }
+    .swch input:checked + .sld { background: var(--acc); }
+    .swch input:checked + .sld::before { transform: translateX(1.25rem); }
+
+    body[data-t="aura"], [data-t="aura"] .hero, [data-t="aura"] .card, [data-t="aura"] .box, [data-t="aura"] .tst, [data-t="aura"] .pnl, [data-t="aura"] .stage {
+      border-color: #000;
+      box-shadow: 0 0 8px #000;
+      text-shadow: 0 0 8px #000;
+    }
+
+    .noa *, .noa *::before, .noa *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .noa .act:hover, .noa .wmln:hover, .noa .mbtn:hover { transform: none; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes bob { 0%, 100% { transform: rotate(-10deg) translateY(0); } 50% { transform: rotate(-4deg) translateY(-5px); } }
+
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      .shll { width: calc(100% - 1.2rem); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body data-t="mdk">
+  <div class="ptcls" id="ptcls" aria-hidden="true"></div>
+  <div class="tst" id="tst" role="status" aria-live="polite"></div>
+
+  <main class="shll" id="shll">
+    <section class="hero" id="home" aria-labelledby="title">
+      <h1 class="brnd" id="title">
+        <span class="mln" aria-hidden="true">🍈</span>
+        <span><span class="mred">Melons</span> <span data-i="toW">to</span> <span class="mgrn">Melons</span></span>
+      </h1>
+      <p class="intr" data-i="sub">You get 5 red subjects that you must associate with a green topic, and then do group votes. Whoever gets the most votes wins</p>
+      <div class="menu">
+        <button class="mbtn bpri" id="mNew" type="button" data-i="newG">New Game</button>
+        <button class="mbtn bsec" id="mCnt" type="button" data-i="cntG" disabled>Continue</button>
+        <button class="mbtn bghs" id="mSet" type="button" data-i="set">Settings</button>
+      </div>
+    </section>
+
+    <div id="setp" hidden>
+      <div class="topb">
+        <button class="act bghs" id="back" type="button" data-i="back">Back</button>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2><span data-i="plH">Players</span></h2>
+          <form class="row" id="pfrm">
+            <input class="inp" id="pinp" type="text" maxlength="20" data-p="plP" placeholder="Add player...">
+            <button class="act bpri" type="submit" data-i="add">Add</button>
+          </form>
+          <ul class="list" id="plst"></ul>
+        </section>
+
+        <section class="card">
+          <h2><span data-i="dkH">Decks</span></h2>
+          <div class="dd" id="dd">
+            <button class="act bsec" id="ddBtn" type="button" style="width: 100%; text-align: left;"></button>
+            <div class="ddm" id="ddMnu" hidden></div>
+          </div>
+          <div class="row">
+            <button class="act bsec" id="imp" type="button" data-i="impB">Import</button>
+            <input id="dfil" type="file" accept=".txt" multiple hidden>
+          </div>
+          <div class="row" style="justify-content: space-between; margin-top: auto;">
+            <label for="hsz" class="mut" data-i="hdL">Cards per player</label>
+            <select id="hsz">
+              <option value="3">3</option>
+              <option value="5" selected>5</option>
+              <option value="7">7</option>
+              <option value="10">10</option>
+            </select>
+          </div>
+        </section>
+      </div>
+
+      <div class="row" style="margin-top: 1.25rem; justify-content: center;">
+        <button class="act bpri big" id="go" type="button" data-i="goB">Start Match</button>
+      </div>
+    </div>
+
+    <div id="play" hidden>
+      <div class="topb">
+        <button class="act bghs" id="menuB" type="button" data-i="menu">Menu</button>
+        <div class="row">
+          <span class="pill" id="rndP"></span>
+          <button class="act bghs" id="pSet" type="button" data-i="set">Settings</button>
+          <button class="act bghs" id="quit" type="button" data-i="endB">End Match</button>
+        </div>
+      </div>
+
+      <div class="scr" id="scr"></div>
+
+      <section class="hdew" aria-live="polite">
+        <h2 id="hcrd">.</h2>
+      </section>
+
+      <section class="stage" id="stg"></section>
+    </div>
+  </main>
+
+  <div class="mdl" id="spop" role="dialog" aria-modal="true">
+    <section class="pnl" id="pnl" aria-label="Settings">
+      <div class="row" style="justify-content: space-between; margin-bottom: .75rem;">
+        <h2 style="margin: 0;" data-i="set">Settings</h2>
+        <button class="del" id="scls" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="set">
+        <label for="thm" data-i="thmL">Theme</label>
+        <div class="ctl">
+          <select id="thm">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="mlt">Melon Light</option>
+            <option value="mdk">Melon Dark</option>
+            <option value="crim">Crimson</option>
+            <option value="nebu">Nebula</option>
+            <option value="burn">Eyeburn</option>
+            <option value="wmln">Watermelon</option>
+            <option value="hdew">Honeydew</option>
+          </select>
+          <button class="abtn" id="addT" type="button" aria-label="Import .melon">+</button>
+          <button class="abtn" id="delT" type="button" aria-label="Remove .melon" hidden>×</button>
+          <input id="mln" type="file" accept=".melon" hidden>
+        </div>
+      </div>
+      <div class="set">
+        <label for="lang" data-i="langL">Language</label>
+        <div class="ctl">
+          <select id="lang">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+          <button class="abtn" id="addL" type="button" aria-label="Import .mlg">+</button>
+          <button class="abtn" id="delL" type="button" aria-label="Remove .mlg" hidden>×</button>
+          <input id="mlg" type="file" accept=".mlg" hidden>
+        </div>
+      </div>
+      <div class="set">
+        <label for="vsys" data-i="vsysL">Voting System</label>
+        <div class="ctl">
+          <select id="vsys">
+            <option value="votes" data-i="vsysV" selected>Votes</option>
+            <option value="wins" data-i="vsysW">Wins</option>
+          </select>
+        </div>
+      </div>
+      <div class="set">
+        <span data-i="ptcL">Floating Particles</span>
+        <label class="swch">
+          <input id="ptcT" type="checkbox" checked>
+          <span class="sld"></span>
+        </label>
+      </div>
+      <div class="set">
+        <span data-i="auraL">Aura Guardians</span>
+        <label class="swch">
+          <input id="aura" type="checkbox">
+          <span class="sld"></span>
+        </label>
+      </div>
+      <div class="set">
+        <span data-i="noaL">Disable Animations</span>
+        <label class="swch">
+          <input id="noa" type="checkbox">
+          <span class="sld"></span>
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <div class="mdl" id="apop" role="dialog" aria-modal="true">
+    <div class="box">
+      <h3 data-i="ahd">Aura Guardians</h3>
+      <p class="mut" id="abdy" data-i="abd">Aura Guardians replaced every card in your mind with a single 2005 netbook.</p>
+      <div class="row" style="margin-top: 1.2rem; justify-content: end;">
+        <button class="act bpri" id="acls" type="button" data-i="acls">Respect the netbook</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const app = "m2m", ls = localStorage, q = (s) => document.querySelector(s), qa = (s) => document.querySelectorAll(s), b = document.body;
+    const tok = ["bg", "src", "str", "txt", "mut", "line", "acc"];
+    const pal = ["#ff6b6b", "#4ecdc4", "#ffd166", "#a78bfa", "#ff9f43", "#54a0ff", "#ff78c4", "#7bed9f", "#eccc68", "#70a1ff"];
+    const spop = q("#spop"), thm = q("#thm"), lang = q("#lang"), aura = q("#aura"), noa = q("#noa"), ptcT = q("#ptcT"), vsys = q("#vsys");
+    const apop = q("#apop"), tst = q("#tst"), stg = q("#stg"), plst = q("#plst"), ddMnu = q("#ddMnu"), ptcls = q("#ptcls");
+    let cst = JSON.parse(ls.getItem("thm") || "{}"), langs = JSON.parse(ls.getItem("lang") || "{}");
+    let tmo, curT = "mdk", curL = "en", curV = "votes", actx = null, scrn = "home", lsnd = 0;
+
+    const dR = ["A 2005 netbook", "500MB of JavaScript for a chat app", "Electron", "A sticky keyboard", "Grandma's browser toolbars", "Dial-up modem noises", "Windows Vista", "A rogue semicolon", "The BIOS screen", "An unplugged ethernet cable", "A missing DLL file", "A spinning beach ball", "47 open browser tabs", "An expired SSL certificate", "A floppy disk", "Comic Sans", "Clippy", "A thermal-throttling laptop", "Downloading more RAM", "A corrupted zip file", "Internet Explorer 6", "A blue screen of death", "CTRL+ALT+DEL", "A tangled ball of VGA cables", "A single dead pixel", "A USB-A plug on the third try", "Task Manager not responding", "An unskippable system update", "A mechanical keyboard at 3 AM", "A folder named New Folder (4)", "A slice of cold pizza", "A suspiciously cheap USB drive", "A seagull stealing fries", "A deflated bouncy castle", "A left-handed pair of scissors", "An overly dramatic squirrel", "A microwave burrito", "A sock with a hole in the toe", "A shopping cart with one wobbly wheel", "A haunted toaster", "A cactus in a tiny pot", "A duck wearing boots", "A lukewarm cup of tea", "A broken umbrella in a hurricane", "A traffic cone on a statue", "A jar of pickles nobody can open", "A kazoo solo", "A confused pigeon", "A pile of unread emails", "A banana peel", "A cardboard fort", "A giant rubber duck", "A squeaky shopping cart", "A melted ice cream cone", "A sneeze in a quiet library", "A raccoon in a tuxedo", "A missing left sock", "A lukewarm shower", "A paper cut", "A tiny violin", "A runaway shopping trolley", "A stubborn printer", "A Wi-Fi router held together with tape", "A three-legged chair", "A suspiciously quiet toddler", "A dramatic sigh", "A lukewarm hot dog", "A half-eaten sandwich", "A tangled pair of wired earbuds", "A dead AA battery", "A mystery stain", "A squeaky door hinge", "A soggy french fry", "A plastic lawn flamingo", "A broken escalator", "A sleepy sloth", "A spilled glass of milk", "A rogue Roomba", "A tangled garden hose", "A lukewarm bath", "A stubborn zipper", "A confused penguin", "A tiny hat", "A squeaky shoe", "A bowl of cold soup", "A lost TV remote", "A wobbly table", "A half-inflated balloon", "A dramatic gasp", "A dusty ceiling fan", "A crooked picture frame", "A soggy cardboard box", "A mystery key", "A sleepy hamster", "A broken pencil", "A lukewarm coffee", "A squeaky toy", "A rogue shopping bag", "A tangled extension cord", "A suspiciously round rock", "A 300-page terms of service", "A CAPTCHA asking for traffic lights", "A microwave at 0:01 at 2 AM", "A chair that slowly sinks", "An ice cube stuck to your tongue", "A shopping bag ripping in the parking lot", "A text message that just says 'k'", "A wet sleeve after washing your hands", "A phone at 1% battery", "A voicemail from an unknown number", "A pigeon strutting like a landlord", "A fitted sheet impossible to fold", "A plastic chair in a thunderstorm", "A suspiciously heavy backpack", "A cat knocking over a glass", "A pen that only works on scrap paper", "A lukewarm glass of tap water", "A shoelace untied in the rain", "A door that says push when you pull", "A fridge full of condiments and no food", "A lawnmower at 7 AM on Sunday", "A pillow warm on both sides", "A vending machine eating your last dollar", "A tangled slinky", "A glitter bomb", "A fogged-up pair of glasses", "A mosquito in a dark bedroom", "A grocery store receipt the size of a scarf", "A spoon falling into the soup", "A dog barking at nothing", "A group chat with 94 unread messages", "A password that requires a blood sacrifice", "A bicycle with no brakes", "A melted crayon on the dashboard", "A toaster strudel with lava inside", "A battery-powered fan in a heatwave", "A pair of sunglasses indoors", "A cereal box with only crumbs left", "A dramatic telenovela zoom-in", "A cat sitting on your laptop", "A printer out of cyan ink", "A soggy cereal bowl", "A squeaky styrofoam cooler", "A balloon animal losing air", "A stray shopping list", "A wobbly ceiling light", "A suspiciously quiet dog", "A bucket with a tiny hole", "A flip-flop snapping mid-walk", "A microwave spinning a cold plate", "A tangled Christmas light bundle", "A half-peeled sticker", "A chair leg catching your pinky toe", "A cloud shaped like a potato", "A yawn that becomes contagious", "A rubber band ball", "A mystery Tupperware in the back of the fridge", "A seagull staring into your soul", "A squeaky whiteboard marker", "A fan blowing papers everywhere", "A charging cable that only works at one angle", "A clock ticking too loudly", "A puddle right where you step out of the car", "A tiny umbrella in a giant drink", "A cat ignoring an expensive toy for a box", "A stubborn pistachio shell", "A wind chime in a gale", "A deflated soccer ball", "A pair of wet socks", "A sleepy owl", "A forgotten password hint", "A shopping cart full of only bananas", "A traffic jam caused by a turtle", "A squeaky leather couch", "A broken zipper on a winter coat", "A half-baked excuse", "A dramatic hair flip", "A lukewarm soda", "A rogue tumbleweed", "A suspiciously clean desk", "A hamster running at full speed", "A paper straw dissolving in your drink", "A loose shopping basket handle", "A dusty encyclopedia", "A squeaky hamster wheel", "A sneeze that disappears right before happening", "A crooked tie", "A melted popsicle", "A cat loafing on the keyboard", "A mysterious rattling noise in the car", "A tiny cactus with a fake flower glued on", "A dramatic slow clap", "A lukewarm energy drink", "A tangled kite string", "A suspiciously cheap umbrella", "A stubborn jar of honey", "A pigeon riding the subway", "A wobbly barstool", "A half-charged power bank", "A watermelon seed stuck to your cheek"];
+
+    const dG = ["Bloated", "Lightweight", "Cursed", "Overengineered", "Crispy", "Suspicious", "Majestic", "Unstable", "Soggy", "Legendary", "Chaotic", "Minimalist", "Outdated", "Gleaming", "Questionable", "Heroic", "Clunky", "Frutiger Aero", "Snappy", "Lagging", "Overheated", "Vintage", "Sticky", "Dramatic", "Silent", "Deafening", "Invisible", "Shiny", "Awkward", "Unstoppable", "Fragile", "Bizarre", "Magnificent", "Lukewarm", "Aggressive", "Sleepy", "Confused", "Radioactive", "Sparkling", "Ancient", "Futuristic", "Crunchy", "Slippery", "Ridiculous", "Serious", "Mysterious", "Loud", "Tiny", "Colossal", "Obsolete", "Turbocharged", "Haunted", "Wholesome", "Spicy", "Salty", "Sweet", "Sour", "Bitter", "Fluffy", "Sharp", "Dull", "Heavy", "Featherweight", "Stubborn", "Obedient", "Rebellious", "Fancy", "Cheap", "Expensive", "Priceless", "Useless", "Essential", "Broken", "Flawless", "Messy", "Tidy", "Wild", "Tame", "Fierce", "Gentle", "Clumsy", "Graceful", "Noisy", "Peaceful", "Stormy", "Sunny", "Gloomy", "Radiant", "Damp", "Dusty", "Greasy", "Fresh", "Stale", "Zesty", "Bland", "Extraordinary", "Ordinary", "Unexpected", "Inevitable", "Glorious", "Juicy", "Caffeinated", "Exhausted", "Overdramatic", "Underrated", "Overrated", "Nostalgic", "Glitchy", "Polished", "Rusty", "Bouncy", "Melted", "Frozen", "Scorching", "Breezy", "Muggy", "Velvety", "Prickly", "Spongy", "Brittle", "Elastic", "Magnetic", "Electric", "Acoustic", "Hypnotic", "Chaotic Good", "Lawful Evil", "Ferocious", "Timid", "Sassy", "Grumpy", "Cheerful", "Melancholic", "Euphoric", "Paranoid", "Confident", "Clueless", "Genius", "Absurd", "Iconic", "Cringeworthy", "Effortless", "Exhausting", "Refreshing", "Suffocating", "Cozy", "Spooky", "Festive", "Mundane", "Exotic", "Forbidden", "Sacred", "Disposable", "Indestructible", "Biodegradable", "Synthetic", "Organic", "Artisanal", "Industrial", "Homemade", "Bootleg", "Deluxe", "Economy", "Pocket-sized", "Gargantuan", "Microscopic", "Luminous", "Shadowy", "Transparent", "Opaque", "Crooked", "Symmetrical", "Chaotic Neutral", "Unhinged", "Grounded", "Floaty", "Sizzling", "Fizzing", "Flat", "Tangy", "Savory", "Moldy", "Ripe", "Unripe", "Overripe", "Fruity", "Minty", "Smoky", "Earthy", "Cosmic", "Suburban", "Medieval", "Prehistoric", "Cyberpunk", "Retro", "Avant-garde", "Unforgettable", "Forgettable", "Suspiciously Good", "Peak"];
+
+    const dRE = ["Una netbook de 2005", "500MB de JavaScript para un chat", "Electron", "Un teclado pegajoso", "Las barras de herramientas del navegador de la abuela", "Sonido de módem dial-up", "Windows Vista", "Un punto y coma rebelde", "La pantalla de la BIOS", "Un cable ethernet desconectado", "Un archivo DLL faltante", "La pelotita girando sin parar", "47 pestañas abiertas en el navegador", "Un certificado SSL vencido", "Un disquete", "Comic Sans", "Clippy", "Una laptop hirviendo por dentro", "Descargar más RAM", "Un archivo zip corrupto", "Internet Explorer 6", "Un pantallazo azul de la muerte", "CTRL+ALT+SUPR", "Una bola enredada de cables VGA", "Un solo píxel muerto", "Conectar un USB-A al tercer intento", "El Administrador de tareas que no responde", "Una actualización imposible de posponer", "Un teclado mecánico a las 3 AM", "Una carpeta llamada Nueva carpeta (4)", "Una rebanada de pizza fría", "Un pendrive sospechosamente barato", "Una gaviota robándose unas papas fritas", "Un castillo inflable desinflado", "Unas tijeras para zurdos", "Una ardilla demasiado dramática", "Un burrito de microondas", "Una media con un hueco en el dedo gordo", "Un carrito de compras con una rueda loca", "Una tostadora embrujada", "Un cactus en una maceta diminuta", "Un pato con botas", "Una taza de té tibio", "Un paraguas roto en pleno huracán", "Un cono de tránsito encima de una estatua", "Un frasco de pepinillos que nadie puede abrir", "Un solo de kazoo", "Una paloma confundida", "Una pila de correos sin leer", "Una cáscara de cambur", "Un fuerte de cajas de cartón", "Un pato de hule gigante", "Un carrito de supermercado chillón", "Un helado derretido", "Un estornudo en una biblioteca silenciosa", "Un mapache en esmoquin", "La media izquierda perdida", "Una ducha tibia", "Una cortada con papel", "Un violín diminuto", "Un carrito de mercado fugitivo", "Una impresora terca", "Un router Wi-Fi sostenido con cinta adhesiva", "Una silla de tres patas", "Un niño sospechosamente callado", "Un suspiro dramático", "Un perro caliente tibio", "Un sándwich a medio comer", "Unos audífonos de cable enredados", "Una pila AA descargada", "Una mancha misteriosa", "Una bisagra que rechina", "Una papa frita aguada", "Un flamenco de plástico en el jardín", "Una escalera mecánica dañada", "Un perezoso con sueño", "Un vaso de leche derramado", "Una Roomba rebelde", "Una manguera enredada", "Un baño tibio", "Un cierre atascado", "Un pingüino confundido", "Un sombrerito diminuto", "Un zapato que chilla", "Un plato de sopa fría", "El control remoto perdido", "Una mesa coja", "Un globo medio desinflado", "Un jadeo dramático", "Un ventilador de techo lleno de polvo", "Un cuadro torcido", "Una caja de cartón mojada", "Una llave misteriosa", "Un hámster dormido", "Un lápiz partido", "Un café tibio", "Un juguete chillón", "Una bolsa de mercado volando con el viento", "Una extensión eléctrica enredada", "Una piedra sospechosamente redonda", "Unos términos y condiciones de 300 páginas", "Un CAPTCHA pidiendo semáforos", "Un microondas detenido en 0:01 a las 2 AM", "Una silla de oficina que se baja sola", "Un hielo pegado a la lengua", "Una bolsa rompiéndose en el estacionamiento", "Un mensaje que solo dice 'ok'", "La manga mojada después de lavarse las manos", "Un teléfono al 1% de batería", "Un buzón de voz de un número desconocido", "Una paloma caminando como dueña de la calle", "Una sábana ajustable imposible de doblar", "Una silla de plástico en plena tormenta", "Un bolso sospechosamente pesado", "Un gato tumbando un vaso de la mesa", "Un bolígrafo que solo raya en papel viejo", "Un vaso de agua tibia", "Una trenza desatada bajo la lluvia", "Una puerta que dice empuje cuando jalas", "Una nevera llena de salsas y sin comida", "Una podadora a las 7 AM un domingo", "Una almohada caliente por ambos lados", "Una máquina expendedora tragándose el último billete", "Un resorte slinky enredado", "Una bomba de escarcha", "Unos lentes empañados", "Un zancudo en un cuarto oscuro", "Una factura del supermercado del tamaño de una bufanda", "Una cuchara cayéndose dentro de la sopa", "Un perro ladrándole a la nada", "Un grupo de chat con 94 mensajes sin leer", "Una contraseña que pide mayúsculas, símbolos y fe", "Una bicicleta sin frenos", "Un creyón derretido en el tablero del carro", "Una empanada con relleno de lava", "Un ventilador de pilas en plena ola de calor", "Usar lentes de sol de noche", "Una caja de cereal con puras migajas", "Un zoom dramático de telenovela", "Un gato sentado encima del teclado", "Una impresora sin tinta cian", "Un tazón de cereal aguado", "Una cava de anime que chilla", "Un globo perdiendo aire lentamente", "Una lista de compras perdida", "Un bombillo parpadeando", "Un perro sospechosamente silencioso", "Un tobo con un huequito", "Una chola reventándose a mitad de cuadra", "Un microondas calentando el plato pero no la comida", "Un enredo de luces de Navidad", "Una calcomanía medio despegada", "La pata de una mesa chocando con tu dedo chiquito", "Una nube con forma de papa", "Un bostezo contagioso", "Una pelota de ligas", "Un envase misterioso al fondo de la nevera", "Una gaviota mirándote fijamente a los ojos", "Un marcador de pizarra chillón", "Un ventilador volando todos los papeles", "Un cargador que solo funciona en un ángulo exacto", "Un reloj haciendo tic-tac demasiado fuerte", "Un charco justo donde vas a pisar", "Una sombrillita en un vaso gigante", "Un gato ignorando un juguete caro por una caja", "Un pistacho imposible de abrir", "Un móvil de viento en medio de un vendaval", "Un balón desinflado", "Un par de medias mojadas", "Un búho con sueño", "Una pista de contraseña que no tiene sentido", "Un carrito de mercado lleno solo de cambures", "Una cola de tráfico causada por una morrocoya", "Un mueble de cuero que suena al sentarse", "Una chaqueta con el cierre dañado", "Una excusa a medio cocinar", "Un movimiento dramático de cabello", "Un refresco tibio y sin gas", "Una bola de monte rodando", "Un escritorio sospechosamente ordenado", "Un hámster corriendo a máxima velocidad", "Un pitillo de papel deshaciéndose en el jugo", "Una cesta de mercado con el asa suelta", "Una enciclopedia llena de polvo", "Una rueda de hámster chillona", "Un estornudo que se va justo antes de salir", "Una corbata torcida", "Una paleta derretida", "Un gato durmiendo como pan encima de la laptop", "Un ruido misterioso en el motor del carro", "Un cactus diminuto con una flor falsa pegada", "Un aplauso lento y dramático", "Una bebida energética tibia", "Un papagayo enredado en un árbol", "Un paraguas sospechosamente barato", "Un frasco de miel pegajoso", "Una paloma viajando en metro", "Un taburete tambaleante", "Un power bank medio descargado", "Una semilla de patilla pegada en la frente"];
+
+    const dGE = ["Inflado", "Ligero", "Maldito", "Sobreingenierizado", "Crujiente", "Sospechoso", "Majestuoso", "Inestable", "Aguado", "Legendario", "Caótico", "Minimalista", "Anticuado", "Reluciente", "Cuestionable", "Heroico", "Tosco", "Frutiger Aero", "Instantáneo", "Lento", "Sobrecalentado", "Vintage", "Pegajoso", "Dramático", "Silencioso", "Ensordecedor", "Invisible", "Brillante", "Incómodo", "Imparable", "Frágil", "Bizarro", "Magnífico", "Tibio", "Agresivo", "Somnoliento", "Confundido", "Radiactivo", "Centelleante", "Ancestral", "Futurista", "Tostado", "Resbaladizo", "Ridículo", "Serio", "Misterioso", "Ruidoso", "Diminuto", "Colosal", "Obsoleto", "Turbocargado", "Embrujado", "Tierno", "Picante", "Salado", "Dulce", "Ácido", "Amargo", "Esponjoso", "Afilado", "Desafilado", "Pesado", "Pluma", "Terco", "Obediente", "Rebelde", "Elegante", "Barato", "Caro", "Invaluable", "Inútil", "Esencial", "Roto", "Impecable", "Desordenado", "Ordenado", "Salvaje", "Manso", "Feroz", "Suave", "Torpe", "Grácil", "Escandaloso", "Pacífico", "Tormentoso", "Soleado", "Sombrío", "Radiante", "Húmedo", "Polvoriento", "Grasiento", "Fresco", "Rancio", "Cítrico", "Insípido", "Extraordinario", "Ordinario", "Inesperado", "Inevitable", "Glorioso", "Jugoso", "Cafeinado", "Agotado", "Melodramático", "Infravalorado", "Sobrevalorado", "Nostálgico", "Bugeado", "Pulido", "Oxidado", "Rebotón", "Derretido", "Congelado", "Ardiente", "Ventoso", "Bochornoso", "Aterciopelado", "Espinoso", "Esponjado", "Quebradizo", "Elástico", "Magnético", "Eléctrico", "Acústico", "Hipnótico", "Caótico Bueno", "Legal Malvado", "Feroche", "Tímido", "Atrevido", "Gruñón", "Alegre", "Melancólico", "Eufórico", "Paranoico", "Seguro", "Despistado", "Genial", "Absurdo", "Icónico", "Vergonzoso", "Fluido", "Agotador", "Refrescante", "Sofocante", "Acogedor", "Tenebroso", "Festivo", "Mundano", "Exótico", "Prohibido", "Sagrado", "Desechable", "Indestructible", "Biodegradable", "Sintético", "Orgánico", "Artesanal", "Industrial", "Casero", "Pirata", "De lujo", "Económico", "De bolsillo", "Gargantuesco", "Microscópico", "Luminoso", "Tenue", "Transparente", "Opaco", "Torcido", "Simétrico", "Caótico Neutral", "Desquiciado", "Sensato", "Flotante", "Chisporroteante", "Efervescente", "Sin gas", "Intenso", "Sabroso", "Mohoso", "Maduro", "Verde", "Pasado", "Frutal", "Mentolado", "Ahumado", "Terroso", "Cósmico", "Suburbano", "Medieval", "Prehistórico", "Cyberpunk", "Retro", "Vanguardista", "Inolvidable", "Olvidable", "Sospechosamente Bueno", "Supremo"];
+
+    const tr = {
+      en: {
+        toW: "to",
+        sub: "You get 5 red subjects that you must associate with a green topic, and then do group votes. Whoever gets the most votes wins",
+        newG: "New Game", cntG: "Continue", back: "Back", menu: "Menu",
+        plH: "Players", plP: "Add player...", add: "Add", hdL: "Cards per player",
+        dkH: "Decks", impB: "Import", goB: "Start Match", endB: "End Match",
+        wmln: "Watermelon", hdew: "Honeydew", dPick: "Decks selected", many: "Various",
+        rnd: "Round", pass: "Pass the device to", tap: "Show My Cards", pick: "Pick one card from your hand to drop",
+        next: "Next", voteT: "Vote", voteS: "Vote for the card you think should win",
+        votes: "votes", vote1: "vote",
+        winR: "Round winner", tieR: "Tied for this round", winG: "wins the match!", tieG: "tied for the win!", again: "Play Again",
+        needP: "Add at least 3 players", needD: "Select at least 1 deck", needB: "Selected decks need both Watermelon and Honeydew cards",
+        badF: "Invalid deck file (line 1 must be r or g)", impOk: "Imported deck",
+        ahd: "Aura Guardians", abd: "Aura Guardians replaced every card in your mind with a single 2005 netbook. Even your Watermelon cards feel lighter now.", acls: "Respect the netbook",
+        set: "Settings", thmL: "Theme", langL: "Language", vsysL: "Voting System", vsysV: "Votes", vsysW: "Wins", ptcL: "Floating Particles", auraL: "Aura Guardians", noaL: "Disable Animations"
+      },
+      es: {
+        toW: "a",
+        sub: "Recibes 5 temas rojos que debes asociar con un concepto verde, y luego votan en grupo. Quien consiga más votos gana",
+        newG: "Nueva Partida", cntG: "Continuar", back: "Volver", menu: "Menú",
+        plH: "Jugadores", plP: "Añadir jugador...", add: "Añadir", hdL: "Cartas por jugador",
+        dkH: "Mazos", impB: "Importar", goB: "Empezar Partida", endB: "Terminar Partida",
+        wmln: "Patilla", hdew: "Melón", dPick: "Mazos elegidos", many: "Varios",
+        rnd: "Ronda", pass: "Pasa el dispositivo a", tap: "Mostrar Mis Cartas", pick: "Elige una carta de tu mano para jugar",
+        next: "Siguiente", voteT: "Votar", voteS: "Vota por la carta que consideres ganadora",
+        votes: "votos", vote1: "voto",
+        winR: "Ganador de la ronda", tieR: "Empate en esta ronda", winG: "¡gana la partida!", tieG: "¡empataron la partida!", again: "Jugar de Nuevo",
+        needP: "Añade al menos 3 jugadores", needD: "Elige al menos 1 mazo", needB: "Los mazos elegidos necesitan cartas de Patilla y de Melón",
+        badF: "Archivo inválido (línea 1 debe ser r o g)", impOk: "Mazo importado",
+        ahd: "Guardianes del Aura", abd: "Guardianes del Aura reemplazó la tarjeta gráfica por una netbook de 2005. Cero basura, pura patilla.", acls: "Sapegato",
+        set: "Ajustes", thmL: "Tema", langL: "Idioma", vsysL: "Sistema de votación", vsysV: "Votos", vsysW: "Victorias", ptcL: "Partículas flotantes", auraL: "Guardianes del Aura", noaL: "Desactivar animaciones"
+      }
+    };
+
+    const gld = (k, d) => {
+      try { return JSON.parse(ls.getItem(k) || "null") ?? d; } catch { return d; }
+    };
+
+    let pls = gld("m2m-pls", ["Cotton", "Alex", "Sam"]);
+    let dks = gld("m2m-dks", []);
+    let selD = gld("m2m-sel", ["def"]);
+    let gm = gld("m2m-gm", null);
+    if (gm && (!Array.isArray(gm.vt) || typeof gm.rnd !== "number")) gm = null;
+
+    function mkPtc() {
+      ptcls.innerHTML = "";
+      const specs = [
+        { c: "r", s: 250, x: -6, y: 6, tx: 60, ty: 85, d: 24, dl: -3 },
+        { c: "g", s: 290, x: 76, y: 8, tx: -70, ty: 75, d: 28, dl: -9 },
+        { c: "r", s: 210, x: 72, y: 66, tx: -55, ty: -80, d: 22, dl: -5 },
+        { c: "g", s: 270, x: 4, y: 62, tx: 65, ty: -70, d: 26, dl: -12 },
+        { c: "r", s: 170, x: 38, y: 18, tx: -45, ty: 60, d: 20, dl: -7 },
+        { c: "g", s: 190, x: 42, y: 74, tx: 50, ty: -60, d: 23, dl: -15 }
+      ];
+      specs.forEach((p) => {
+        const el = document.createElement("span");
+        el.className = `ptc ${p.c}`;
+        el.style.width = `${p.s}px`;
+        el.style.height = `${p.s}px`;
+        el.style.left = `${p.x}%`;
+        el.style.top = `${p.y}%`;
+        el.style.setProperty("--tx", `${p.tx}px`);
+        el.style.setProperty("--ty", `${p.ty}px`);
+        el.style.setProperty("--d", `${p.d}s`);
+        el.style.setProperty("--dl", `${p.dl}s`);
+        ptcls.appendChild(el);
+      });
+    }
+
+    function setPtc(on) {
+      const v = !!on;
+      ptcT.checked = v;
+      ptcls.hidden = !v;
+      ls.setItem("m2m-ptc", String(v));
+    }
+
+    function setV(v) {
+      curV = v === "wins" ? "wins" : "votes";
+      vsys.value = curV;
+      ls.setItem("m2m-vsys", curV);
+    }
+
+    function t(k) {
+      const own = curL.startsWith("own:") ? langs[app]?.[curL.slice(4)]?.tr : tr[curL];
+      return own?.[k] ?? tr.en[k] ?? k;
+    }
+
+    function say(m) {
+      tst.textContent = m;
+      tst.classList.add("show");
+      clearTimeout(tmo);
+      tmo = setTimeout(() => tst.classList.remove("show"), 2100);
+    }
+
+    function view(v) {
+      scrn = v;
+      q("#home").hidden = v !== "home";
+      q("#setp").hidden = v !== "setp";
+      q("#play").hidden = v !== "play";
+      q("#shll").classList.toggle("top", v !== "home");
+      b.classList.toggle("vot", v === "play" && !!gm && (gm.ph === "vlock" || gm.ph === "vote"));
+      q("#mCnt").disabled = !gm;
+      if (v === "setp") rSetp();
+      if (v === "play") rPlay();
+    }
+
+    function beep(kind) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!actx) actx = new Ctx();
+        if (actx.state === "suspended") actx.resume();
+        const now = actx.currentTime;
+        const drop = [523.25, 587.33, 659.25, 783.99, 880];
+        const ns = kind === "win"
+          ? [523.25, 659.25, 783.99, 987.77, 1174.66]
+          : kind === "vote"
+            ? [587.33, 739.99, 880]
+            : kind === "turn"
+              ? [523.25, 659.25, 783.99]
+              : kind === "pick"
+                ? [587.33, 783.99]
+                : [drop[Math.floor(Math.random() * drop.length)]];
+        const vol = kind === "clk" ? 0.038 : kind === "pick" ? 0.05 : 0.065;
+        const dur = kind === "clk" ? 0.1 : kind === "pick" ? 0.15 : 0.24;
+        const gap = kind === "pick" ? 0.055 : 0.075;
+        if (kind !== "clk") lsnd = performance.now();
+        ns.forEach((f, i) => {
+          const st = now + i * gap;
+          const osc = actx.createOscillator();
+          const gn = actx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, st);
+          osc.frequency.exponentialRampToValueAtTime(f * (kind === "clk" ? 1.12 : 1.04), st + dur * 0.7);
+          gn.gain.setValueAtTime(0.0001, st);
+          gn.gain.exponentialRampToValueAtTime(vol, st + 0.014);
+          gn.gain.exponentialRampToValueAtTime(0.0001, st + dur);
+          osc.connect(gn);
+          gn.connect(actx.destination);
+          osc.start(st);
+          osc.stop(st + dur + 0.02);
+        });
+      } catch {}
+    }
+
+    const turn = {
+      gate(who, clr, btxt, onOp) {
+        stg.style.setProperty("--pc", clr);
+        stg.innerHTML = "";
+        const box = document.createElement("div");
+        box.className = "lock";
+        const p = document.createElement("p");
+        p.className = "mut";
+        p.textContent = t("pass");
+        const h = document.createElement("h3");
+        h.style.color = clr;
+        h.textContent = who;
+        const bt = document.createElement("button");
+        bt.className = "act bpri big";
+        bt.type = "button";
+        bt.textContent = btxt;
+        bt.addEventListener("click", () => {
+          beep("turn");
+          onOp();
+        });
+        box.append(p, h, bt);
+        stg.appendChild(box);
+      }
+    };
+
+    function pool(ids) {
+      const use = ids || selD;
+      const r = [], g = [];
+      if (use.includes("def")) {
+        r.push(...dR);
+        g.push(...dG);
+      }
+      if (use.includes("defes")) {
+        r.push(...dRE);
+        g.push(...dGE);
+      }
+      dks.forEach((d) => {
+        if (!use.includes(d.id)) return;
+        if (d.t === "r") r.push(...d.c);
+        else if (d.t === "g") g.push(...d.c);
+      });
+      return { r, g };
+    }
+
+    function shuf(a) {
+      const x = [...a];
+      for (let i = x.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [x[i], x[j]] = [x[j], x[i]];
+      }
+      return x;
+    }
+
+    function drawR(st) {
+      if (!st.dr.length) st.dr = shuf(pool(st.dk).r);
+      return st.dr.pop();
+    }
+
+    function drawG(st) {
+      if (!st.dg.length) st.dg = shuf(pool(st.dk).g);
+      return st.dg.pop();
+    }
+
+    function svGm() {
+      if (gm) ls.setItem("m2m-gm", JSON.stringify(gm));
+      else ls.removeItem("m2m-gm");
+      q("#mCnt").disabled = !gm;
+    }
+
+    function rDd() {
+      const valid = new Set(["def", "defes", ...dks.map((d) => d.id)]);
+      selD = selD.filter((id) => valid.has(id));
+      ls.setItem("m2m-sel", JSON.stringify(selD));
+      const names = [];
+      if (selD.includes("def")) names.push("Default");
+      if (selD.includes("defes")) names.push("Default (Español)");
+      dks.forEach((d) => { if (selD.includes(d.id)) names.push(d.n); });
+      const btn = q("#ddBtn");
+      if (!names.length) {
+        btn.textContent = `${t("dPick")} (0) ▾`;
+      } else {
+        const full = `${names.join(", ")} ▾`;
+        btn.textContent = "M ▾";
+        const oneH = btn.offsetHeight;
+        btn.textContent = full;
+        if (names.length > 1 && btn.offsetHeight > oneH) {
+          btn.textContent = `${t("many")} ▾`;
+        }
+      }
+
+      ddMnu.innerHTML = "";
+      const all = [
+        { id: "def", label: "Default" },
+        { id: "defes", label: "Default (Español)" },
+        ...dks.map((d) => ({ id: d.id, label: d.n }))
+      ];
+
+      all.forEach((item) => {
+        const lb = document.createElement("label");
+        lb.className = "ddo";
+        const ck = document.createElement("input");
+        ck.type = "checkbox";
+        ck.checked = selD.includes(item.id);
+        ck.addEventListener("change", () => {
+          if (ck.checked && !selD.includes(item.id)) selD.push(item.id);
+          else if (!ck.checked) selD = selD.filter((x) => x !== item.id);
+          ls.setItem("m2m-sel", JSON.stringify(selD));
+          rDd();
+        });
+        const sp = document.createElement("span");
+        sp.textContent = item.label;
+        lb.append(ck, sp);
+        ddMnu.appendChild(lb);
+      });
+    }
+
+    function rSetp() {
+      plst.innerHTML = "";
+      pls.forEach((name, i) => {
+        const li = document.createElement("li");
+        li.className = "item";
+        const inp = document.createElement("input");
+        inp.className = "inp";
+        inp.type = "text";
+        inp.maxLength = 20;
+        inp.value = name;
+        inp.addEventListener("change", () => {
+          const v = inp.value.trim();
+          if (v) pls[i] = v;
+          else inp.value = pls[i];
+          ls.setItem("m2m-pls", JSON.stringify(pls));
+        });
+        const dl = document.createElement("button");
+        dl.className = "del";
+        dl.type = "button";
+        dl.textContent = "✕";
+        dl.addEventListener("click", () => {
+          pls.splice(i, 1);
+          ls.setItem("m2m-pls", JSON.stringify(pls));
+          rSetp();
+        });
+        li.append(inp, dl);
+        plst.appendChild(li);
+      });
+
+      rDd();
+    }
+
+    function start() {
+      const clean = pls.map((x) => x.trim()).filter(Boolean);
+      if (clean.length < 3) {
+        say(t("needP"));
+        return;
+      }
+      if (!selD.length) {
+        say(t("needD"));
+        return;
+      }
+      const p = pool(selD);
+      if (!p.r.length || !p.g.length) {
+        say(t("needB"));
+        return;
+      }
+      const clrs = shuf(pal);
+      const hsz = Number(q("#hsz").value) || 5;
+      const st = {
+        hsz,
+        rnd: 1,
+        dk: [...selD],
+        turn: 0,
+        ph: "lock",
+        sel: -1,
+        rwin: [],
+        dr: shuf(p.r),
+        dg: shuf(p.g),
+        grn: "",
+        sub: [],
+        vt: [],
+        pl: clean.map((n, i) => ({
+          n,
+          c: clrs[i % clrs.length] || `hsl(${Math.floor(Math.random() * 360)} 78% 64%)`,
+          s: 0,
+          h: []
+        }))
+      };
+      st.grn = drawG(st);
+      st.pl.forEach((x) => {
+        while (x.h.length < hsz) x.h.push(drawR(st));
+      });
+      gm = st;
+      svGm();
+      view("play");
+    }
+
+    function rPlay() {
+      if (!gm) {
+        view("home");
+        return;
+      }
+      b.classList.toggle("vot", gm.ph === "vlock" || gm.ph === "vote");
+      q("#rndP").textContent = `${t("rnd")} ${gm.rnd}/${gm.hsz}`;
+      q("#hcrd").textContent = gm.grn;
+
+      const scr = q("#scr");
+      scr.innerHTML = "";
+      gm.pl.forEach((p, i) => {
+        const ch = document.createElement("span");
+        const actv = (gm.ph === "lock" || gm.ph === "pick" || gm.ph === "vlock" || gm.ph === "vote") && i === gm.turn;
+        ch.className = actv ? "chip actp" : "chip";
+        ch.style.setProperty("--pc", p.c);
+        const dt = document.createElement("span");
+        dt.className = "dot";
+        const tx = document.createElement("span");
+        tx.textContent = `${p.n}: ${p.s}`;
+        ch.append(dt, tx);
+        scr.appendChild(ch);
+      });
+
+      if (gm.ph === "lock") {
+        const cur = gm.pl[gm.turn];
+        turn.gate(cur.n, cur.c, t("tap"), () => {
+          gm.ph = "pick";
+          gm.sel = -1;
+          svGm();
+          rPlay();
+        });
+        return;
+      }
+
+      if (gm.ph === "pick") {
+        const cur = gm.pl[gm.turn];
+        stg.style.setProperty("--pc", cur.c);
+        stg.innerHTML = "";
+        const bd = document.createElement("span");
+        bd.className = "pbdg";
+        bd.textContent = cur.n;
+        const sb = document.createElement("p");
+        sb.className = "mut";
+        sb.textContent = t("pick");
+        const gr = document.createElement("div");
+        gr.className = "hand";
+        const nxt = document.createElement("button");
+        nxt.className = "act bpri big";
+        nxt.type = "button";
+        nxt.textContent = t("next");
+        nxt.disabled = gm.sel < 0;
+
+        cur.h.forEach((txt, idx) => {
+          const c = document.createElement("button");
+          c.type = "button";
+          c.className = gm.sel === idx ? "wmln sel" : "wmln";
+          c.style.animationDelay = `${idx * 0.03}s`;
+          const sp = document.createElement("span");
+          sp.textContent = txt;
+          c.appendChild(sp);
+          c.addEventListener("click", () => {
+            beep("pick");
+            gm.sel = idx;
+            qa(".wmln").forEach((el, j) => el.classList.toggle("sel", j === idx));
+            nxt.disabled = false;
+          });
+          gr.appendChild(c);
+        });
+
+        nxt.addEventListener("click", () => {
+          if (gm.sel < 0) return;
+          const card = cur.h.splice(gm.sel, 1)[0];
+          gm.sub.push({ p: gm.turn, c: card, v: 0 });
+          gm.sel = -1;
+          if (gm.turn + 1 < gm.pl.length) {
+            gm.turn += 1;
+            gm.ph = "lock";
+          } else {
+            gm.sub = shuf(gm.sub);
+            gm.turn = 0;
+            gm.ph = "vlock";
+          }
+          svGm();
+          rPlay();
+        });
+
+        stg.append(bd, sb, gr, nxt);
+        return;
+      }
+
+      if (gm.ph === "vlock") {
+        const cur = gm.pl[gm.turn];
+        turn.gate(`${t("voteT")}: ${cur.n}`, cur.c, t("voteT"), () => {
+          beep("vote");
+          gm.ph = "vote";
+          gm.sel = -1;
+          svGm();
+          rPlay();
+        });
+        return;
+      }
+
+      if (gm.ph === "vote") {
+        const cur = gm.pl[gm.turn];
+        stg.style.setProperty("--pc", cur.c);
+        stg.innerHTML = "";
+        const bd = document.createElement("span");
+        bd.className = "pbdg";
+        bd.textContent = `${t("voteT")} · ${cur.n}`;
+        const sb = document.createElement("p");
+        sb.className = "mut";
+        sb.textContent = t("voteS");
+        const gr = document.createElement("div");
+        gr.className = "hand";
+        const nxt = document.createElement("button");
+        nxt.className = "act bpri big";
+        nxt.type = "button";
+        nxt.textContent = t("next");
+        nxt.disabled = gm.sel < 0;
+
+        gm.sub.forEach((item, idx) => {
+          const c = document.createElement("button");
+          c.type = "button";
+          c.className = gm.sel === idx ? "wmln sel" : "wmln";
+          c.style.animationDelay = `${idx * 0.04}s`;
+          const sp = document.createElement("span");
+          sp.textContent = item.c;
+          c.appendChild(sp);
+          c.addEventListener("click", () => {
+            beep("pick");
+            gm.sel = idx;
+            qa(".wmln").forEach((el, jdx) => el.classList.toggle("sel", jdx === idx));
+            nxt.disabled = false;
+          });
+          gr.appendChild(c);
+        });
+
+        nxt.addEventListener("click", () => {
+          if (gm.sel < 0) return;
+          gm.sub[gm.sel].v += 1;
+          gm.sel = -1;
+          if (gm.turn + 1 < gm.pl.length) {
+            gm.turn += 1;
+            gm.ph = "vlock";
+          } else {
+            const maxV = Math.max(...gm.sub.map((x) => x.v));
+            const top = gm.sub.filter((x) => x.v === maxV);
+            gm.rwin = top.map((x) => x.p);
+            if (curV === "wins") {
+              gm.rwin.forEach((pi) => { gm.pl[pi].s += 1; });
+            } else {
+              gm.sub.forEach((item) => { gm.pl[item.p].s += item.v; });
+            }
+            const done = gm.pl.every((x) => x.h.length === 0);
+            gm.ph = done ? "over" : "res";
+            beep("win");
+          }
+          svGm();
+          rPlay();
+        });
+
+        stg.append(bd, sb, gr, nxt);
+        return;
+      }
+
+      if (gm.ph === "res" || gm.ph === "over") {
+        const over = gm.ph === "over";
+        let widx = gm.rwin;
+        if (over) {
+          const topS = Math.max(...gm.pl.map((x) => x.s));
+          widx = gm.pl.map((x, i) => (x.s === topS ? i : -1)).filter((i) => i >= 0);
+        }
+        const names = widx.map((i) => gm.pl[i].n).join(" & ");
+        const fclr = gm.pl[widx[0]]?.c || "var(--acc)";
+        stg.style.setProperty("--pc", fclr);
+        stg.innerHTML = "";
+
+        const p = document.createElement("p");
+        p.className = "mut";
+        if (over) {
+          p.textContent = widx.length > 1 ? t("tieG") : t("winG");
+        } else {
+          p.textContent = widx.length > 1 ? t("tieR") : t("winR");
+        }
+
+        const h = document.createElement("h3");
+        h.style.margin = ".35rem 0";
+        h.style.color = fclr;
+        h.textContent = over ? `🏆 ${names}` : `🍈 ${names}`;
+
+        const gr = document.createElement("div");
+        gr.className = "resg";
+        const srtd = [...gm.sub].sort((a, z) => z.v - a.v);
+        srtd.forEach((item) => {
+          const isRW = gm.rwin.includes(item.p);
+          const card = document.createElement("div");
+          card.className = isRW ? "wmln sel" : "wmln";
+          card.style.cursor = "default";
+          const sp = document.createElement("span");
+          sp.textContent = item.c;
+          const ft = document.createElement("span");
+          ft.className = "vtag";
+          ft.style.color = gm.pl[item.p].c;
+          ft.textContent = `${gm.pl[item.p].n} · ${item.v} ${item.v === 1 ? t("vote1") : t("votes")}`;
+          card.append(sp, ft);
+          gr.appendChild(card);
+        });
+
+        const bt = document.createElement("button");
+        bt.className = "act bpri big";
+        bt.type = "button";
+        bt.textContent = over ? t("again") : t("next");
+        bt.addEventListener("click", () => {
+          if (over) {
+            gm = null;
+            svGm();
+            view("setp");
+            return;
+          }
+          gm.rnd += 1;
+          gm.turn = 0;
+          gm.grn = drawG(gm);
+          gm.sub = [];
+          gm.sel = -1;
+          gm.rwin = [];
+          gm.ph = "lock";
+          svGm();
+          rPlay();
+        });
+
+        stg.append(p, h, gr, bt);
+      }
+    }
+
+    function pMlg(raw) {
+      const out = { name: "", tr: {} };
+      for (const line of raw.split(/\r?\n/)) {
+        const m = line.trim().match(/^(@?[a-zA-Z0-9_-]+)\s+"((?:\\"|[^"])*)"$/);
+        if (!m) continue;
+        const val = m[2].replace(/\\"/g, '"').replace(/\\n/g, "\n");
+        if (m[1] === "@name") out.name = val;
+        else if (!m[1].startsWith("@")) out.tr[m[1]] = val;
+      }
+      return out;
+    }
+
+    function pThm(raw) {
+      const v = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (v.length < 7 || v.length > 8) return null;
+      const got = {};
+      for (let i = 0; i < 7; i += 1) {
+        if (!/^[0-9a-f]{6}$/i.test(v[i])) return null;
+        got[tok[i]] = `#${v[i]}`;
+      }
+      if (v[7]) {
+        if (!/^-?\d+\s+-?\d+\s+\d+\s+[0-9a-f]{8}$/i.test(v[7])) return null;
+        got.shd = v[7].replace(/([0-9a-f]{8})$/i, "#$1");
+      }
+      return got;
+    }
+
+    function opts() {
+      thm.querySelectorAll('option[value^="own:"]').forEach((el) => el.remove());
+      Object.entries(cst).forEach(([k, item]) => {
+        const opt = document.createElement("option");
+        opt.value = `own:${k}`;
+        opt.textContent = item.name || k;
+        thm.appendChild(opt);
+      });
+    }
+
+    function setT(v) {
+      const own = v?.startsWith("own:") ? cst[v.slice(4)] : null;
+      const ok = own || ["light", "dark", "mlt", "mdk", "crim", "nebu", "burn", "wmln", "hdew", "aura"].includes(v);
+      curT = ok ? v : "mdk";
+      b.dataset.t = own ? "cst" : curT;
+      tok.forEach((k) => {
+        b.style.removeProperty(`--${k}`);
+        if (own?.values?.[k]) b.style.setProperty(`--${k}`, own.values[k]);
+      });
+      b.style.removeProperty("--shd");
+      if (own) {
+        const s = own.values?.shd;
+        b.style.setProperty("--shd", s ? s.replace(/^(-?\d+)\s+(-?\d+)\s+(\d+)\s+#?([0-9a-f]{8})$/i, "$1px $2px $3px #$4") : "10px 20px 60px #0000004d");
+      }
+      thm.value = curT;
+      q("#delT").hidden = !own;
+      if (curT === "wmln" || curT === "hdew") ls.setItem("m2m-t", curT);
+      else {
+        ls.removeItem("m2m-t");
+        ls.setItem("t", curT);
+      }
+    }
+
+    function lOpts() {
+      lang.querySelectorAll('option[value^="own:"]').forEach((el) => el.remove());
+      Object.entries(langs[app] || {}).forEach(([k, item]) => {
+        const opt = document.createElement("option");
+        opt.value = `own:${k}`;
+        opt.textContent = item.name;
+        lang.appendChild(opt);
+      });
+    }
+
+    function setL(v) {
+      const own = v?.startsWith("own:") ? langs[app]?.[v.slice(4)] : null;
+      const code = own ? v.slice(4) : (tr[v] ? v : "en");
+      curL = own ? v : code;
+      lang.value = curL;
+      q("#delL").hidden = !own;
+      qa("[data-i]").forEach((el) => { el.textContent = t(el.dataset.i); });
+      qa("[data-p]").forEach((el) => { el.placeholder = t(el.dataset.p); });
+      document.documentElement.lang = code;
+      ls.setItem("lng", curL);
+      if (scrn === "setp") rSetp();
+      else if (scrn === "play") rPlay();
+    }
+
+    function setA(off) {
+      const v = !!off;
+      noa.checked = v;
+      b.classList.toggle("noa", v);
+      ls.setItem("noa", String(v));
+    }
+
+    function setAur(on) {
+      const v = !!on;
+      aura.checked = v;
+      ls.setItem("aur", String(v));
+      if (!v) return;
+      if (gm) {
+        gm.grn = "2005 Netbook";
+        svGm();
+        if (scrn === "play") rPlay();
+      }
+      apop.classList.add("show");
+      setTimeout(() => {
+        aura.checked = false;
+        ls.setItem("aur", "false");
+      }, 350);
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!q("#dd").contains(e.target)) ddMnu.hidden = true;
+      if (performance.now() - lsnd > 40) beep("clk");
+    });
+
+    window.addEventListener("resize", () => {
+      if (scrn === "setp") rDd();
+    });
+
+    q("#mNew").addEventListener("click", () => view("setp"));
+    q("#mCnt").addEventListener("click", () => { if (gm) view("play"); });
+    q("#mSet").addEventListener("click", () => spop.classList.add("show"));
+    q("#pSet").addEventListener("click", () => spop.classList.add("show"));
+    q("#scls").addEventListener("click", () => spop.classList.remove("show"));
+    spop.addEventListener("click", (e) => { if (e.target === spop) spop.classList.remove("show"); });
+    q("#back").addEventListener("click", () => view("home"));
+    q("#menuB").addEventListener("click", () => view("home"));
+
+    q("#ddBtn").addEventListener("click", () => { ddMnu.hidden = !ddMnu.hidden; });
+
+    q("#pfrm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = q("#pinp");
+      const v = inp.value.trim();
+      if (!v) return;
+      pls.push(v);
+      inp.value = "";
+      ls.setItem("m2m-pls", JSON.stringify(pls));
+      rSetp();
+    });
+
+    q("#imp").addEventListener("click", () => q("#dfil").click());
+    q("#dfil").addEventListener("change", async (e) => {
+      const files = [...(e.target.files || [])];
+      e.target.value = "";
+      let ok = 0;
+      for (const f of files) {
+        const lines = (await f.text()).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const kind = lines[0]?.toLowerCase();
+        if ((kind !== "r" && kind !== "g") || lines.length < 2) {
+          say(t("badF"));
+          continue;
+        }
+        const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+        dks.push({ id, n: f.name.replace(/\.txt$/i, ""), t: kind, c: lines.slice(1) });
+        selD.push(id);
+        ok += 1;
+      }
+      if (ok) {
+        ls.setItem("m2m-dks", JSON.stringify(dks));
+        ls.setItem("m2m-sel", JSON.stringify(selD));
+        rSetp();
+        say(`${t("impOk")} (${ok})`);
+      }
+    });
+
+    q("#go").addEventListener("click", start);
+    q("#quit").addEventListener("click", () => {
+      gm = null;
+      svGm();
+      view("home");
+    });
+
+    q("#acls").addEventListener("click", () => apop.classList.remove("show"));
+    apop.addEventListener("click", (e) => { if (e.target === apop) apop.classList.remove("show"); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        apop.classList.remove("show");
+        spop.classList.remove("show");
+      }
+    });
+
+    thm.addEventListener("change", () => setT(thm.value));
+    q("#addT").addEventListener("click", () => q("#mln").click());
+    q("#mln").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const vals = pThm(await f.text());
+      e.target.value = "";
+      if (!vals) return;
+      const name = f.name.replace(/\.melon$/i, "") || "Theme";
+      const id = name.toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-|-$/g, "").slice(0, 32) || "cst";
+      cst[id] = { name, values: vals };
+      ls.setItem("thm", JSON.stringify(cst));
+      opts();
+      setT(`own:${id}`);
+    });
+    q("#delT").addEventListener("click", () => {
+      if (!curT.startsWith("own:")) return;
+      delete cst[curT.slice(4)];
+      ls.setItem("thm", JSON.stringify(cst));
+      opts();
+      setT("mdk");
+    });
+
+    lang.addEventListener("change", () => setL(lang.value));
+    q("#addL").addEventListener("click", () => q("#mlg").click());
+    q("#mlg").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const data = pMlg(await f.text());
+      e.target.value = "";
+      const id = f.name.replace(/\.mlg$/i, "").replace(new RegExp(`^${app}-`, "i"), "") || "custom";
+      langs[app] = langs[app] || {};
+      langs[app][id] = { name: data.name || id, tr: data.tr };
+      ls.setItem("lang", JSON.stringify(langs));
+      lOpts();
+      setL(`own:${id}`);
+    });
+    q("#delL").addEventListener("click", () => {
+      if (!curL.startsWith("own:")) return;
+      delete langs[app]?.[curL.slice(4)];
+      ls.setItem("lang", JSON.stringify(langs));
+      lOpts();
+      setL("en");
+    });
+
+    vsys.addEventListener("change", () => setV(vsys.value));
+    ptcT.addEventListener("change", () => setPtc(ptcT.checked));
+    aura.addEventListener("change", () => setAur(aura.checked));
+    noa.addEventListener("change", () => setA(noa.checked));
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "thm") { cst = JSON.parse(e.newValue || "{}"); opts(); setT(curT); }
+      else if (e.key === "t" && e.newValue && !ls.getItem("m2m-t")) setT(e.newValue);
+      else if (e.key === "lang") { langs = JSON.parse(e.newValue || "{}"); lOpts(); setL(curL); }
+      else if (e.key === "lng" && e.newValue) setL(e.newValue);
+      else if (e.key === "noa" && e.newValue !== null) setA(e.newValue === "true");
+      else if (e.key === "aur" && e.newValue !== null) setAur(e.newValue === "true");
+      else if (e.key === "m2m-ptc" && e.newValue !== null) setPtc(e.newValue === "true");
+      else if (e.key === "m2m-vsys" && e.newValue) setV(e.newValue);
+    });
+
+    mkPtc();
+    opts();
+    lOpts();
+    setT(ls.getItem("m2m-t") || ls.getItem("t") || "mdk");
+    setL(ls.getItem("lng") || "en");
+    setV(ls.getItem("m2m-vsys") || "votes");
+    setPtc(ls.getItem("m2m-ptc") !== "false");
+    setAur(ls.getItem("aur") === "true");
+    setA(ls.getItem("noa") === "true");
+    view("home");
+  </script>
+</body>
+</html>
