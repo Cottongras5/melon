@@ -14,7 +14,7 @@
       --mut: #d3e1df;
       --line: #50605f;
       --acc: #ff974b;
-      --shd: 10px 20px 60px #0716194d;
+      --shd: 0 12px 28px #0716194d;
       --rad: 24px;
     }
 
@@ -28,7 +28,7 @@
       --mut: #607064;
       --line: #c7d0c8;
       --acc: #63bd46;
-      --shd: 10px 20px 60px #28582a4d;
+      --shd: 0 12px 28px #28582a4d;
     }
 
     [data-t="dark"] {
@@ -39,7 +39,7 @@
       --mut: #a5aab7;
       --line: #3f424b;
       --acc: #62c7b2;
-      --shd: 10px 20px 60px #1113184d;
+      --shd: 0 12px 28px #1113184d;
     }
 
     [data-t="mlt"] {
@@ -50,7 +50,7 @@
       --mut: #866b5d;
       --line: #cdbeb5;
       --acc: #f28a3d;
-      --shd: 10px 20px 60px #974f204d;
+      --shd: 0 12px 28px #974f204d;
     }
 
     [data-t="mdk"] {
@@ -61,7 +61,7 @@
       --mut: #d3e1df;
       --line: #50605f;
       --acc: #ff974b;
-      --shd: 10px 20px 60px #0716194d;
+      --shd: 0 12px 28px #0716194d;
     }
 
     [data-t="crim"] {
@@ -72,7 +72,7 @@
       --mut: #d8a8b8;
       --line: #7f334d;
       --acc: #ff4f7b;
-      --shd: 10px 20px 60px #ff174f4d;
+      --shd: 0 12px 28px #ff174f4d;
     }
 
     [data-t="nebu"] {
@@ -83,7 +83,7 @@
       --mut: #c4aedc;
       --line: #765b99;
       --acc: #c783ff;
-      --shd: 10px 20px 60px #a94dff4d;
+      --shd: 0 12px 28px #a94dff4d;
     }
 
     [data-t="burn"] {
@@ -94,7 +94,7 @@
       --mut: #bcbcbc;
       --line: #aaaaaa;
       --acc: #fff;
-      --shd: 10px 20px 60px #3333334d;
+      --shd: 0 12px 28px #3333334d;
     }
 
     [data-t="wmln"] {
@@ -105,7 +105,7 @@
       --mut: #8c525c;
       --line: #ebbec5;
       --acc: #e63956;
-      --shd: 10px 20px 60px #a8203838;
+      --shd: 0 12px 28px #a8203838;
     }
 
     [data-t="hdew"] {
@@ -116,7 +116,7 @@
       --mut: #b5d4a6;
       --line: #436940;
       --acc: #9ce635;
-      --shd: 10px 20px 60px #07120666;
+      --shd: 0 12px 28px #07120666;
     }
 
     [data-t="aura"] {
@@ -127,7 +127,7 @@
       --mut: #888;
       --line: #000;
       --acc: #000;
-      --shd: 10px 20px 60px #0000004d;
+      --shd: 0 12px 28px #0000004d;
     }
 
     * { box-sizing: border-box; }
@@ -138,19 +138,9 @@
       margin: 0;
       overflow-x: hidden;
       color: var(--txt);
-      background: var(--bg);
+      background: radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--acc) 25%, var(--bg)), var(--bg) 60rem) no-repeat var(--bg);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      transition: background .4s ease, color .4s ease;
-    }
-
-    body::before {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      content: "";
-      background: radial-gradient(circle at 50% -10%, var(--acc) 0, var(--bg) 60rem);
-      opacity: .25;
+      transition: background-color .4s ease, color .4s ease;
     }
 
     body::after {
@@ -178,17 +168,16 @@
       position: absolute;
       border-radius: 50%;
       opacity: .24;
-      filter: blur(2px);
       will-change: transform;
       animation: flt var(--d, 22s) ease-in-out var(--dl, 0s) infinite alternate;
     }
 
     .ptc.r {
-      background: radial-gradient(circle at 35% 35%, #ff758f, #e63956 68%, #9e1932);
+      background: radial-gradient(circle at 35% 35%, #ff758f, #e63956 62%, transparent 72%);
     }
 
     .ptc.g {
-      background: radial-gradient(circle at 35% 35%, #c5ff6b, #82d629 68%, #4b8f12);
+      background: radial-gradient(circle at 35% 35%, #c5ff6b, #82d629 62%, transparent 72%);
     }
 
     @keyframes flt {
@@ -224,7 +213,6 @@
       border-radius: 32px;
       background: var(--src);
       box-shadow: var(--shd);
-      backdrop-filter: blur(20px);
       animation: rise .6s cubic-bezier(.2, .8, .2, 1) both;
     }
 
@@ -236,9 +224,9 @@
       right: -4rem;
       content: "";
       border-radius: 50%;
-      background: var(--acc);
-      opacity: .14;
-      filter: blur(10px);
+      background: radial-gradient(circle, var(--acc), transparent 70%);
+      opacity: .18;
+      pointer-events: none;
     }
 
     .brnd {
@@ -292,7 +280,7 @@
       font-size: 1.04rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 26px #00000024;
+      box-shadow: 0 8px 20px #00000024;
       transition: transform .2s ease, border-color .2s ease, background .2s ease;
     }
 
@@ -314,7 +302,7 @@
       border: 1px solid var(--line);
       border-radius: var(--rad);
       background: var(--src);
-      box-shadow: 0 12px 35px #0000001f;
+      box-shadow: 0 10px 24px #0000001f;
       transition: transform .25s ease, border-color .25s ease, background .25s ease;
       animation: rise .5s cubic-bezier(.2, .8, .2, 1) both;
     }
@@ -501,7 +489,7 @@
       border-radius: 28px;
       background: linear-gradient(145deg, #275222, #173315);
       color: #f4ffeb;
-      box-shadow: 0 14px 36px #07140659;
+      box-shadow: 0 10px 24px #07140659;
       text-align: center;
       margin-top: 1rem;
       animation: rise .45s cubic-bezier(.2, .8, .2, 1) both;
@@ -559,7 +547,7 @@
       font-size: .95rem;
       line-height: 1.35;
       cursor: pointer;
-      box-shadow: 0 8px 22px #26060d4d;
+      box-shadow: 0 6px 16px #26060d4d;
       animation: rise .35s cubic-bezier(.2, .8, .2, 1) both;
       transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
@@ -572,7 +560,7 @@
 
     .wmln.sel {
       border-color: #9ce635;
-      box-shadow: 0 0 0 3px #9ce63566, 0 12px 26px #0000004d;
+      box-shadow: 0 0 0 3px #9ce63566, 0 8px 20px #0000004d;
       transform: translateY(-5px);
     }
 
@@ -609,8 +597,7 @@
       display: grid;
       place-items: center;
       padding: 1rem;
-      background: #00000073;
-      backdrop-filter: blur(8px);
+      background: #00000099;
       opacity: 0;
       pointer-events: none;
       transition: opacity .2s ease;
@@ -1514,7 +1501,7 @@
       b.style.removeProperty("--shd");
       if (own) {
         const s = own.values?.shd;
-        b.style.setProperty("--shd", s ? s.replace(/^(-?\d+)\s+(-?\d+)\s+(\d+)\s+#?([0-9a-f]{8})$/i, "$1px $2px $3px #$4") : "10px 20px 60px #0000004d");
+        b.style.setProperty("--shd", s ? s.replace(/^(-?\d+)\s+(-?\d+)\s+(\d+)\s+#?([0-9a-f]{8})$/i, "$1px $2px $3px #$4") : "0 12px 28px #0000004d");
       }
       thm.value = curT;
       q("#delT").hidden = !own;
@@ -1535,7 +1522,7 @@
       });
     }
 
-    function setL(v) {
+    function setL(v, init = false) {
       const own = v?.startsWith("own:") ? langs[app]?.[v.slice(4)] : null;
       const code = own ? v.slice(4) : (tr[v] ? v : "en");
       curL = own ? v : code;
@@ -1545,6 +1532,7 @@
       qa("[data-p]").forEach((el) => { el.placeholder = t(el.dataset.p); });
       document.documentElement.lang = code;
       ls.setItem("lng", curL);
+      if (init) return;
       if (scrn === "setp") rSetp();
       else if (scrn === "play") rPlay();
     }
@@ -1575,7 +1563,7 @@
 
     document.addEventListener("click", (e) => {
       if (!q("#dd").contains(e.target)) ddMnu.hidden = true;
-      if (performance.now() - lsnd > 40) beep("clk");
+      if (e.target.closest("button, select, input, label") && performance.now() - lsnd > 40) beep("clk");
     });
 
     window.addEventListener("resize", () => {
@@ -1710,7 +1698,7 @@
     opts();
     lOpts();
     setT(ls.getItem("m2m-t") || ls.getItem("t") || "mdk");
-    setL(ls.getItem("lng") || "en");
+    setL(ls.getItem("lng") || "en", true);
     setV(ls.getItem("m2m-vsys") || "votes");
     setPtc(ls.getItem("m2m-ptc") !== "false");
     setAur(ls.getItem("aur") === "true");

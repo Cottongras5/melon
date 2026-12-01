@@ -14,63 +14,58 @@
       --mut: #d3e1df;
       --line: #50605f;
       --acc: #ff974b;
-      --shd: 10px 20px 60px #0716194d;
+      --shd: 0 12px 28px #0716194d;
       --rad: 24px;
     }
 
     [data-t="light"] {
       --bg: #e9eee7; --src: #f5f8f3; --str: #fff;
       --txt: #17231b; --mut: #607064; --line: #c7d0c8;
-      --acc: #63bd46; --shd: 10px 20px 60px #28582a4d;
+      --acc: #63bd46; --shd: 0 12px 28px #28582a4d;
     }
     [data-t="dark"] {
       --bg: #111318; --src: #1c1f28; --str: #202430;
       --txt: #f4f5f7; --mut: #a5aab7; --line: #3f424b;
-      --acc: #62c7b2; --shd: 10px 20px 60px #1113184d;
+      --acc: #62c7b2; --shd: 0 12px 28px #1113184d;
     }
     [data-t="mlt"] {
       --bg: #cfe9e5; --src: #fff8ee; --str: #fff;
       --txt: #3d2920; --mut: #866b5d; --line: #cdbeb5;
-      --acc: #f28a3d; --shd: 10px 20px 60px #974f204d;
+      --acc: #f28a3d; --shd: 0 12px 28px #974f204d;
     }
     [data-t="mdk"] {
       --bg: #203b40; --src: #2f4e53; --str: #37636a;
       --txt: #fff8ef; --mut: #d3e1df; --line: #50605f;
-      --acc: #ff974b; --shd: 10px 20px 60px #0716194d;
+      --acc: #ff974b; --shd: 0 12px 28px #0716194d;
     }
     [data-t="crim"] {
       --bg: #17090f; --src: #340d1d; --str: #671b37;
       --txt: #fff3f6; --mut: #d8a8b8; --line: #7f334d;
-      --acc: #ff4f7b; --shd: 10px 20px 60px #ff174f4d;
+      --acc: #ff4f7b; --shd: 0 12px 28px #ff174f4d;
     }
     [data-t="nebu"] {
       --bg: #110d1f; --src: #261641; --str: #51318a;
       --txt: #f8f2ff; --mut: #c4aedc; --line: #765b99;
-      --acc: #c783ff; --shd: 10px 20px 60px #a94dff4d;
+      --acc: #c783ff; --shd: 0 12px 28px #a94dff4d;
     }
     [data-t="burn"] {
       --bg: #000; --src: #080808; --str: #111; --txt: #fff;
       --mut: #bcbcbc; --line: #aaaaaa; --acc: #fff;
-      --shd: 10px 20px 60px #3333334d;
+      --shd: 0 12px 28px #3333334d;
     }
     [data-t="aura"] {
       --bg: #fff; --src: #f0f0f0; --str: #fff;
       --txt: #000; --mut: #888; --line: #000; --acc: #000;
-      --shd: 10px 20px 60px #0000004d;
+      --shd: 0 12px 28px #0000004d;
     }
 
     * { box-sizing: border-box; }
     html { min-height: 100%; font-size: 110%; }
     body {
       position: relative; min-height: 100vh; margin: 0; overflow-x: hidden; color: var(--txt);
-      background: var(--bg);
+      background: radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--acc) 25%, var(--bg)), var(--bg) 60rem) no-repeat var(--bg);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      transition: background .3s ease, color .3s ease;
-    }
-    body::after {
-      position: absolute; inset: 0; z-index: 1; pointer-events: none; content: "";
-      background: radial-gradient(circle at 50% -10%, var(--acc) 0, var(--bg) 60rem);
-      opacity: .25;
+      transition: background-color .3s ease, color .3s ease;
     }
     button, input, select { font: inherit; }
     button { color: inherit; }
@@ -98,7 +93,7 @@
     .col2 { display: grid; gap: 1.2rem; min-width: 0; }
     .pnl, .card {
       border: 1px solid var(--line); border-radius: var(--rad); background: var(--src);
-      box-shadow: var(--shd); backdrop-filter: blur(18px);
+      box-shadow: var(--shd);
     }
     .pnl { padding: 1.25rem; }
     .pnl h2 { margin: 0 0 1rem; font-size: 1.05rem; }
@@ -142,7 +137,7 @@
     .gear {
       display: grid; width: 3.18rem; height: 3.18rem; place-items: center; font-size: 1.18rem;
       color: var(--txt); border: 1px solid var(--line); border-radius: 14px; background: var(--src);
-      box-shadow: 0 10px 28px #0000002e; cursor: pointer; backdrop-filter: blur(12px);
+      box-shadow: 0 8px 20px #0000002e; cursor: pointer;
       transition: transform .2s ease, color .2s ease, border-color .2s ease;
     }
     .gear:hover, .gear:focus-visible { color: var(--acc); border-color: var(--acc); outline: none; transform: translateY(-3px); }
@@ -286,13 +281,13 @@
     const ls = localStorage;
     const tok = ["bg", "src", "str", "txt", "mut", "line", "acc"];
     const pre = {
-      light: { bg: "#e9eee7", src: "#f5f8f3", str: "#ffffff", txt: "#17231b", mut: "#607064", line: "#c7d0c8", acc: "#63bd46", shd: "10 20 60 #28582a4d" },
-      dark: { bg: "#111318", src: "#1c1f28", str: "#202430", txt: "#f4f5f7", mut: "#a5aab7", line: "#3f424b", acc: "#62c7b2", shd: "10 20 60 #1113184d" },
-      mlt: { bg: "#cfe9e5", src: "#fff8ee", str: "#ffffff", txt: "#3d2920", mut: "#866b5d", line: "#cdbeb5", acc: "#f28a3d", shd: "10 20 60 #974f204d" },
-      mdk: { bg: "#203b40", src: "#2f4e53", str: "#37636a", txt: "#fff8ef", mut: "#d3e1df", line: "#50605f", acc: "#ff974b", shd: "10 20 60 #0716194d" },
-      crim: { bg: "#17090f", src: "#340d1d", str: "#671b37", txt: "#fff3f6", mut: "#d8a8b8", line: "#7f334d", acc: "#ff4f7b", shd: "10 20 60 #ff174f4d" },
-      nebu: { bg: "#110d1f", src: "#261641", str: "#51318a", txt: "#f8f2ff", mut: "#c4aedc", line: "#765b99", acc: "#c783ff", shd: "10 20 60 #a94dff4d" },
-      burn: { bg: "#000000", src: "#080808", str: "#111111", txt: "#ffffff", mut: "#bcbcbc", line: "#aaaaaa", acc: "#ffffff", shd: "10 20 60 #3333334d" }
+      light: { bg: "#e9eee7", src: "#f5f8f3", str: "#ffffff", txt: "#17231b", mut: "#607064", line: "#c7d0c8", acc: "#63bd46", shd: "0 12 28 #28582a4d" },
+      dark: { bg: "#111318", src: "#1c1f28", str: "#202430", txt: "#f4f5f7", mut: "#a5aab7", line: "#3f424b", acc: "#62c7b2", shd: "0 12 28 #1113184d" },
+      mlt: { bg: "#cfe9e5", src: "#fff8ee", str: "#ffffff", txt: "#3d2920", mut: "#866b5d", line: "#cdbeb5", acc: "#f28a3d", shd: "0 12 28 #974f204d" },
+      mdk: { bg: "#203b40", src: "#2f4e53", str: "#37636a", txt: "#fff8ef", mut: "#d3e1df", line: "#50605f", acc: "#ff974b", shd: "0 12 28 #0716194d" },
+      crim: { bg: "#17090f", src: "#340d1d", str: "#671b37", txt: "#fff3f6", mut: "#d8a8b8", line: "#7f334d", acc: "#ff4f7b", shd: "0 12 28 #ff174f4d" },
+      nebu: { bg: "#110d1f", src: "#261641", str: "#51318a", txt: "#f8f2ff", mut: "#c4aedc", line: "#765b99", acc: "#c783ff", shd: "0 12 28 #a94dff4d" },
+      burn: { bg: "#000000", src: "#080808", str: "#111111", txt: "#ffffff", mut: "#bcbcbc", line: "#aaaaaa", acc: "#ffffff", shd: "0 12 28 #3333334d" }
     };
     const tr = {
       en: {
@@ -335,12 +330,17 @@
     const sel = $("sel"), stat = $("stat"), pal = $("pal"), load = $("load"), save = $("save"), file = $("file"), drop = $("drop");
     const sx = $("sx"), sy = $("sy"), sb = $("sb"), sc = $("sc"), scc = $("scc");
     const gear = $("gear"), menu = $("menu"), lang = $("lang"), addL = $("addL"), delL = $("delL"), mlg = $("mlg"), noa = $("noa");
-    let act = "dark";
+    let act = "dark", svT = 0;
     let cst = { ...pre[act] };
     let ths = JSON.parse(ls.getItem("thm") || "{}");
     let langs = JSON.parse(ls.getItem("lang") || "{}");
 
     const fmtS = s => s.replace(/^(-?\d+)\s+(-?\d+)\s+(\d+)\s+(#[0-9a-f]{8})$/i, "$1px $2px $3px $4");
+
+    function svCst() {
+      clearTimeout(svT);
+      svT = setTimeout(() => ls.setItem("cst", JSON.stringify(cst)), 120);
+    }
 
     function t(k) {
       const v = lang.value;
@@ -380,7 +380,7 @@
     }
 
     function shad() {
-      const mat = (cst.shd || "10 20 60 #0000004d").match(/^(-?\d+)\s+(-?\d+)\s+(\d+)\s+(#[0-9a-f]{8})$/i);
+      const mat = (cst.shd || "0 12 28 #0000004d").match(/^(-?\d+)\s+(-?\d+)\s+(\d+)\s+(#[0-9a-f]{8})$/i);
       if (!mat) return;
       [sx.value, sy.value, sb.value] = mat.slice(1, 4);
       sc.value = scc.value = mat[4].slice(0, 7);
@@ -410,7 +410,7 @@
       });
     }
 
-    function setL(v) {
+    function setL(v, init = false) {
       const own = v.startsWith("own:") ? langs[app]?.[v.slice(4)] : null;
       const code = own ? v.slice(4) : (tr[v] ? v : "en");
       const val = own ? v : code;
@@ -420,7 +420,7 @@
       delL.hidden = !own;
       ls.setItem("lng", val);
       opts();
-      draw();
+      if (!init) draw();
       stat.textContent = act === "custom" ? t("cst") : (act.startsWith("own:") ? ths[act.slice(4)]?.name : t(act));
     }
 
@@ -464,13 +464,13 @@
     function upd(key, value, source) {
       cst[key] = value;
       b.dataset.t = "custom";
-      apply();
+      b.style.setProperty(`--${key}`, value);
       act = "custom";
       stat.textContent = t("cst");
       drop.hidden = true;
       const cp = pal.querySelector(source === "color" ? `[data-tok="${key}"]` : `[data-col="${key}"]`);
       if (cp && (source === "color" || /^#[0-9a-f]{6}$/i.test(value))) cp.value = value;
-      ls.setItem("cst", JSON.stringify(cst));
+      svCst();
     }
 
     function uShad() {
@@ -478,7 +478,7 @@
       cst.shd = `${Number(sx.value) || 0} ${Number(sy.value) || 0} ${Math.max(0, Number(sb.value) || 0)} ${col}4d`;
       sc.value = scc.value = col;
       b.style.setProperty("--shd", fmtS(cst.shd));
-      ls.setItem("cst", JSON.stringify(cst));
+      svCst();
     }
 
     lOpts();
@@ -494,12 +494,13 @@
       b.dataset.t = "custom";
       apply();
       drop.hidden = true;
+      draw();
       shad();
     } else {
       const old = sPre && (pre[sPre] || (sPre.startsWith("own:") && ths[sPre.slice(4)]));
       pick(old ? sPre : "dark");
     }
-    setL(ls.getItem("lng") || "en");
+    setL(ls.getItem("lng") || "en", true);
     const vNoa = ls.getItem("noa") === "true";
     noa.checked = vNoa;
     b.classList.toggle("noa", vNoa);
