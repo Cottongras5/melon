@@ -1,23 +1,66 @@
-🍈 El objetivo del Proyecto Melon es básicamente traer software bien chill a nuestra hambrienta humanidad, porque honestamente, el mundo del software web está hecho un rollo. Imagínate que solo quieres probar una nueva app de stickers que hizo tu pana el xXENode67JsXx, pues resulta que su corteza prefrontal fue reemplazada por otro script de Python más, y esa pequeña plasta llamada npm necesita traer a toda la familia de Node.js porque se despertó con migraña y decidió que tu inocente CPU de $5000 es la mejor medicina. ¿Qué pasó con los viejos tiempos donde a los programadores de verdad les importaba optimizar su maldito software? ¿Por qué es que cuando quiero revisar el selector de stickers de mi app de mensajería lo primero que ven mis ojos es **pnpm i** y automáticamente pienso:
+# 🍈 The Melon Project
 
-# *Coño, otra vez no...*
+El objetivo de The Melon Project es sencillo: traer software ligero y eficiente a nuestra hambrienta humanidad, sin sacrificar la experiencia de usuario.
 
-El momento en que vi Electron por primera vez fue como cuando Rentaro conoce a una nueva alma gemela, pero a la *inversa* en plan tortura mental. O sea, si estás trabajando con HTML, CSS y JS, que literalmente están hechos para los navegadores mórbidamente obesos que tenemos, ¿¡por qué carajo tienes que convertirlo en una app de escritorio!? ¿Cuál es el punto de descargar la app de Discord si hace exactamente lo mismo que el Discord del navegador, y peor porque se desayuna mi PC sin motivo alguno? ¿Cuál es el punto de descargar la app de Spotify si no puedo ponerle un bloqueador de anuncios y algunos temas de CSS al azar *porque* no está en mi navegador, y ahora necesito 8GB de memoria extra? Después te dicen que si *"ah no marico comprate mas computadora que esa ya está vieja"* mano, entiéndeme que no todo el mundo tiene la oportunidad ni está dispuesto a tirar un chorro de plata en una computadora nueva que se va a según quedar *"obsoleta"* dentro de 2 años, ni que fuera enchufado para hacer eso! Esto es una tontería.
+Últimamente, parece que hacer software se ha convertido en una competencia para ver quién puede consumir más recursos, instalar más dependencias y hacer que las cosas sencillas sean lo más complicadas posible. Tipo, imagina que quieres probar una pequeña aplicación de stickers hecha por tu amigo xXENode67JsXx. Parece inofensiva, ¿verdad? Hasta que ves unas instrucciones de instalación que parecen jeroglíficos egipcios, ejecutas `npm install` sin cuestionártelo mucho y descubres que necesitas descargar medio árbol genealógico de dependencias para que funcione.
 
-Y ni me hagan hablar de Node.js, esa vaina es una plaga o algo así, dejas a npm sin supervisión y de repente tiene 400MB de comentarios y más dependencias que un drogadicto. ¿Quién sabe? A lo mejor no necesitas 5000 paquetes de npm para chequear si un número es par o impar, en vez de eso podrías intentar sacar algo de cerebro en vez de más node_modules.
+Tu CPU empieza a sonar como el motor de un Airbus A380, y piensas:
 
-Y la experiencia de usuario también es importante, pues muchos programadores no piensan en los mismos usuarios que van a utilizar su producto y en vez de poner un *Releases* bien hecho te andan tirando un rtfm de 300 páginas para usar seis contenedores de docker, dos scripts de python y un .sh que ni sirve. Muchachos, entiendan, abran los ojos, tengo que salir a tocar pasto, no me apetece estar en cuarentena solo para clonar tu repositorio y luego calarme un manual de 666 pasos sobre 'Cómo remendar la app tú mismo'. Qué les cuesta compilar su propio programa???
+# Ah shit, here we go again
 
-Supongo que esto es lo que pasa cuando los empleadores olvidan que el código importa más que el commit...
+## ¿Realmente necesitamos tanto?
 
-Bueno, dicho esto, el Proyecto Melon está aquí para demostrar que es posible detener este desastre. Porque me asusta. Porque quiero que sepas que una app web no tiene que significar necesariamente *sudo emerge @world && ./fix-my-life.sh*. Porque quiero que mi PC esté tranquila.
+El día que conocí a Electron fue como cuando Rentaro se encuentra con una de sus almas gemelas, pero al revés: ¿A quién se le ocurrió que era buena idea meter como siete mórbidos motores de Chrome para hacer una aplicación cuyo único propósito sea manejar unos archivos sin que CORS lo ande jodiendo todo? No soy precisamente fanático de Electron, Node.js ni de buena parte de sus ecosistemas. Y probablemente eso se note.
 
-Y no, no voy a usar Electron, descárgate los HTML y ya.
+No me gusta depender de cientos de paquetes para resolver problemas sencillos, ni tener que sacrificar recursos del sistema para una cosa que considero trivial o ridícula cuando existe una alternativa más razonable que no necesite malgastar tantos recursos. Tipo, ¿se acuerdan de cuando teníamos demos de apenas kilobytes que podían cargar modelos 3D? ¿O sistemas operativos que tan solo te pedían unos *megabytes* de memoria? ¿A qué punto hemos llegado para necesitar **MILES** de veces más que eso?
+
+Imagínate tener que utilizar soluciones complejas para problemas que no existen.
+
+¿Por qué instalar una aplicación de escritorio que es exactamente igual que su versión web, prometiendo supuestamente «trabajar como una aplicación desde tu misma computadora», pero que en realidad es simplemente un Chrome escondido *(el cual ya de por sí es un monstruo consumiendo recursos)*, si como he mencionado anteriormente, su versión web ya hace exactamente lo mismo?
+
+¿Por qué una tarea sencilla necesita quince paquetes diferentes, tres herramientas de compilación, setenta librerías y una cantidad preocupante de espacio en disco?
+
+A veces, la mejor dependencia es no tener ninguna.
+
+No todo el mundo puede permitirse o está dispuesto a cambiar de computadora cada dos años para seguir utilizando sus aplicaciones. El software debería adaptarse al hardware disponible, no obligar a sus usuarios a comprar uno nuevo.
+
+
+## Menos dependencias, más soluciones
+
+Las dependencias a veces pueden ser útiles. Nos permiten reutilizar código, ahorrar tiempo y resolver problemas complejos, pero eso no quita que sigan siendo dependencias.
+
+Si una función puede resolverse con unas pocas líneas de JavaScript, quizá no necesitamos instalar un paquete entero para ello.
+
+
+## Por favor, déjame instalar tu aplicación
+
+Otra cosa que me gustaría mejorar es la experiencia de instalación y distribución, pues no todo el mundo quiere pasar la tarde leyendo un README de 2000 líneas, configurando entornos de Python, manejando máquinas virtuales descargando contenedores de Docker o ejecutando 666 comandos para abrir una aplicación, como si el menú de _Releases_ no existiera. Muchos de nosotros tenemos vidas, trabajos, gente que alimentar o simplemente no nos interesa dedicar una tarde a arreglar los errores que *tú* mismo causaste para hacer el trabajo que *tú* debiste haber hecho.
+
+Solamente queremos descargar tu software y utilizarlo. No todo el trabajo debería recaer sobre quien quiere utilizarlo, pues se supone que el software está hecho para las personas, no para poner a prueba su paciencia.
+
+
+## ¿Qué propone The Melon Project?
+
+The Melon Project busca demostrar que todavía podemos crear software sencillo, ligero y agradable de utilizar.
+
+Algunos de mis principios son:
+
+- **Eficiencia:** utilizar los recursos disponibles de manera responsable.
+- **Simplicidad:** evitar complejidad que no aporte valor.
+- **Independencia:** aprovechar tecnologías nativas y reducir dependencias innecesarias.
+- **Usabilidad:** hacer que instalar y utilizar una aplicación sea tan sencillo como sea posible.
+
+No pretendo reinventar la informática. Solo quiero recordar que el hecho de que el tiempo pase y las computadoras se vuelvan más rápidas no significa que el software tenga que volverse más lento y de peor calidad, porque, al final, el usuario es quien termina pagando ese precio.
+
+Y no, no voy a utilizar Electron. Si quieres descargar una de mis páginas, descarga sus archivos y listo.
+
 
 ## Pero Cotton, ¿has hecho algo útil con esta cuenta de GitHub?
 
-[sí](https://github.com/Cottongras5/melondollar)
+¡Por supuesto! Puedes explorar las aplicaciones y experimentos disponibles de The Melon Project en [la GitHub Pages de este repositorio](https://cottongras5.github.io/melon/).
 
-* *Si tienes un problema con este código o con mi punto de vista sobre la industria del software, no quiero discutir, no soy ese tipo de persona, pero seamos honestos, si entiendes mi punto, tu PC te va a agradecer por no convertirse en un motor de Airbus A380.*
-  
-* *Cotton no se hace responsable de toda la huella de carbono y el vandalismo al suministro de agua dulce que puedan ser causados por dejar su software como matica descuidada.*
+No estoy intentando iniciar una guerra tecnológica. Cada herramienta tiene su propósito y cada desarrollador tiene su manera de trabajar. Simplemente considero que vale la pena cuestionar la complejidad innecesaria y buscar soluciones más eficientes.
+
+Cuida tu computadora, quizá también tenga sentimientos. 🍈
+
+*Cotton no se hace responsable de toda la huella de carbono y el vandalismo al suministro de agua dulce que puedan ser causados por ignorar su software como una matica descuidada.*
