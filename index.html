@@ -1,884 +1,173 @@
 <!doctype html>
-<html lang="en">
+<html lang=en>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Melon Project</title>
-  <link rel="icon" href="i.png">
-  <style>
-    :root {
-      --bg: #203b40;
-      --src: #2f4e53;
-      --str: #37636a;
-      --txt: #fff8ef;
-      --mut: #d3e1df;
-      --line: #50605f;
-      --acc: #ff974b;
-      --shd: 0 12px 28px #0716194d;
-      --rad: 24px;
-    }
-
-    html { font-size: 110%; min-height: 100%; }
-
-    [data-t="light"] {
-      --bg: #e9eee7;
-      --src: #f5f8f3;
-      --str: #fff;
-      --txt: #17231b;
-      --mut: #607064;
-      --line: #c7d0c8;
-      --acc: #63bd46;
-      --shd: 0 12px 28px #28582a4d;
-    }
-
-    [data-t="dark"] {
-      --bg: #111318;
-      --src: #1c1f28;
-      --str: #202430;
-      --txt: #f4f5f7;
-      --mut: #a5aab7;
-      --line: #3f424b;
-      --acc: #62c7b2;
-      --shd: 0 12px 28px #1113184d;
-    }
-
-    [data-t="mlt"] {
-      --bg: #cfe9e5;
-      --src: #fff8ee;
-      --str: #fff;
-      --txt: #3d2920;
-      --mut: #866b5d;
-      --line: #cdbeb5;
-      --acc: #f28a3d;
-      --shd: 0 12px 28px #974f204d;
-    }
-
-    [data-t="mdk"] {
-      --bg: #203b40;
-      --src: #2f4e53;
-      --str: #37636a;
-      --txt: #fff8ef;
-      --mut: #d3e1df;
-      --line: #50605f;
-      --acc: #ff974b;
-      --shd: 0 12px 28px #0716194d;
-    }
-
-    [data-t="crim"] {
-      --bg: #17090f;
-      --src: #340d1d;
-      --str: #671b37;
-      --txt: #fff3f6;
-      --mut: #d8a8b8;
-      --line: #7f334d;
-      --acc: #ff4f7b;
-      --shd: 0 12px 28px #ff174f4d;
-    }
-
-    [data-t="nebu"] {
-      --bg: #110d1f;
-      --src: #261641;
-      --str: #51318a;
-      --txt: #f8f2ff;
-      --mut: #c4aedc;
-      --line: #765b99;
-      --acc: #c783ff;
-      --shd: 0 12px 28px #a94dff4d;
-    }
-
-    [data-t="burn"] {
-      --bg: #000;
-      --src: #080808;
-      --str: #111;
-      --txt: #fff;
-      --mut: #bcbcbc;
-      --line: #aaaaaa;
-      --acc: #fff;
-      --shd: 0 12px 28px #3333334d;
-    }
-
-    [data-t="aura"] {
-      --bg: #fff;
-      --src: #f0f0f0;
-      --str: #fff;
-      --txt: #000;
-      --mut: #888;
-      --line: #000;
-      --acc: #000;
-      --shd: 0 12px 28px #0000004d;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      overflow-x: hidden;
-      color: var(--txt);
-      background: radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--acc) 25%, var(--bg)), var(--bg) 60rem) no-repeat var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      transition: background .4s ease, color .4s ease;
-    }
-
-    button, a { font: inherit; }
-
-    a { color: inherit; text-decoration: none; }
-
-    .shll {
-      width: min(920px, calc(100% - 2rem));
-      margin: 0 auto;
-      padding: clamp(4rem, 10vw, 8rem) 0 7rem;
-    }
-
-    .hero {
-      position: relative;
-      padding: clamp(2rem, 6vw, 4.5rem);
-      overflow: hidden;
-      text-align: center;
-      border: 1px solid var(--line);
-      border-radius: 32px;
-      background: var(--src);
-      box-shadow: var(--shd);
-      animation: rise .7s cubic-bezier(.2, .8, .2, 1) both;
-    }
-
-    .hero::after {
-      position: absolute;
-      width: 18rem;
-      height: 18rem;
-      top: -10rem;
-      right: -5rem;
-      content: "";
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--acc), transparent 70%);
-      opacity: .16;
-      pointer-events: none;
-    }
-
-    .brnd {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: .7rem;
-      margin: 0;
-      font-size: clamp(2rem, 6vw, 4.2rem);
-      letter-spacing: -.02em;
-      line-height: 1;
-    }
-
-    .mln {
-      display: grid;
-      width: 1.1em;
-      height: 1.1em;
-      place-items: center;
-      font-size: .82em;
-      border-radius: 30% 55% 34% 58%;
-      background: var(--acc);
-      box-shadow: 0 0 0 .12em var(--acc);
-      transform: rotate(-10deg);
-      animation: bob 4s ease-in-out infinite;
-    }
-
-    .intr {
-      max-width: 650px;
-      margin: 1.5rem auto 0;
-      color: var(--mut);
-      font-size: clamp(1rem, 2vw, 1.14rem);
-      line-height: 1.7;
-    }
-
-    .hdg {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 1rem;
-      margin: 3.5rem .25rem 1rem;
-    }
-
-    .hdg h2 {
-      margin: 0;
-      font-size: 1.15rem;
-      letter-spacing: -.02em;
-    }
-
-    .hdg p {
-      margin: 0;
-      color: var(--mut);
-      font-size: .82rem;
-    }
-
-    .apps {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .card {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 1rem;
-      min-height: 150px;
-      padding: 1.35rem;
-      border: 1px solid var(--line);
-      border-radius: var(--rad);
-      background: var(--src);
-      box-shadow: 0 8px 20px #0000001f;
-      transition: transform .25s ease, border-color .25s ease, background .25s ease;
-      animation: rise .7s cubic-bezier(.2, .8, .2, 1) both;
-    }
-
-    .more:nth-child(odd) { display: none; }
-
-    .card:nth-child(2) { animation-delay: .08s; }
-    .card:nth-child(3) { animation-delay: .16s; }
-    .card:nth-child(4) { animation-delay: .24s; }
-    .card:nth-child(5) { animation-delay: .32s; }
-    .card:nth-child(6) { animation-delay: .4s; }
-    .card:nth-child(7) { animation-delay: .48s; }
-    .card:nth-child(8) { animation-delay: .56s; }
-
-    .card:hover, .card:focus-within {
-      border-color: var(--acc);
-      background: var(--str);
-      transform: translateY(-5px);
-    }
-
-    .icon {
-      display: grid;
-      width: 3.1rem;
-      height: 3.1rem;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--acc);
-      font-size: 1.45rem;
-    }
-
-    .card h3 { margin: 0 0 .4rem; font-size: 1.08rem; }
-    .card p { max-width: 28ch; margin: 0; color: var(--mut); font-size: .9rem; line-height: 1.45; }
-
-    .arrw {
-      color: var(--acc);
-      font-size: 1.3rem;
-      transition: transform .25s ease;
-    }
-
-    .card:hover .arrw { transform: translateX(4px); }
-
-    .tools {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      left: 1.25rem;
-      z-index: 5;
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      pointer-events: none;
-    }
-
-    .socs { display: flex; flex-direction: column; gap: .55rem; }
-
-    .wrap { position: relative; }
-
-    .socs, .wrap { pointer-events: auto; }
-
-    .btn, .soc {
-      display: grid;
-      width: 3.18rem;
-      height: 3.18rem;
-      place-items: center;
-      color: var(--txt);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--src);
-      box-shadow: 0 8px 18px #0000002e;
-      cursor: pointer;
-      transition: transform .2s ease, color .2s ease, border-color .2s ease;
-    }
-
-    .btn:hover, .soc:hover, .btn:focus-visible, .soc:focus-visible {
-      color: var(--acc);
-      border-color: var(--acc);
-      outline: none;
-      transform: translateY(-3px);
-    }
-
-    .btn { font-size: 1.18rem; }
-    .soc svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
-
-    .pnl {
-      position: absolute;
-      right: 0;
-      bottom: 3.5rem;
-      width: min(330px, calc(100vw - 2.5rem));
-      padding: 1.2rem;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--str);
-      box-shadow: var(--shd);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px) scale(.97);
-      transform-origin: bottom right;
-      transition: opacity .2s ease, transform .2s ease;
-    }
-
-    .pnl.open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
-    .pnl h2 { margin: 0 0 1rem; font-size: 1.1rem; }
-    .set { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--line); }
-    .set label, .set span { font-size: .88rem; }
-
-    select, .mbtn {
-      color: var(--txt);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: .45rem .55rem;
-      background: var(--src);
-    }
-
-    .ctl {
-      display: flex;
-      align-items: center;
-      gap: .35rem;
-      min-width: 0;
-    }
-
-    .ctl select {
-      min-width: 0;
-      max-width: 140px;
-    }
-
-    .mbtn {
-      padding: .45rem .6rem;
-      line-height: 1;
-      cursor: pointer;
-      transition: color .2s ease, border-color .2s ease;
-    }
-
-    .mbtn:hover, .mbtn:focus-visible {
-      color: var(--acc);
-      border-color: var(--acc);
-      outline: none;
-    }
-
-    .mbtn[hidden] { display: none; }
-
-    .clr {
-      width: 100%;
-      padding: .55rem .75rem;
-      font-size: .88rem;
-    }
-
-    .swch { position: relative; width: 2.8rem; height: 1.55rem; }
-    .swch input { width: 0; height: 0; opacity: 0; }
-    .sld { position: absolute; inset: 0; border-radius: 2rem; background: var(--mut); cursor: pointer; transition: .25s; }
-    .sld::before { position: absolute; width: 1.15rem; height: 1.15rem; left: .2rem; bottom: .2rem; content: ""; border-radius: 50%; background: var(--bg); transition: .25s; }
-    .swch input:checked + .sld { background: var(--acc); }
-    .swch input:checked + .sld::before { transform: translateX(1.25rem); }
-
-    .prt {
-      position: fixed;
-      top: -2rem;
-      z-index: 10;
-      pointer-events: none;
-      color: #000;
-      font-size: 1.2rem;
-      animation: fall linear forwards;
-    }
-
-    [data-t="aura"] .hero, [data-t="aura"] .card, [data-t="aura"] .btn, [data-t="aura"] .soc, [data-t="aura"] .pnl {
-      text-shadow: 0 0 8px #000;
-      border-color: #000;
-      box-shadow: 0 0 12px #00000080;
-    }
-
-    [data-t="aura"] .mln {
-      animation: spin 1.7s linear infinite;
-      box-shadow: 0 0 0 .12em #000, 0 0 10px #000000cc;
-    }
-
-    .noa *, .noa *::before, .noa *::after {
-      animation: none !important;
-      scroll-behavior: auto !important;
-      transition: none !important;
-    }
-
-    .noa .card:hover, .noa .card:focus-within,
-    .noa .card:hover .arrw,
-    .noa .btn:hover, .noa .soc:hover,
-    .noa .btn:focus-visible, .noa .soc:focus-visible {
-      transform: none;
-    }
-
-    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes bob { 0%, 100% { transform: rotate(-10deg) translateY(0); } 50% { transform: rotate(-4deg) translateY(-5px); } }
-    @keyframes spin { from { transform: rotate(-10deg); } to { transform: rotate(350deg); } }
-    @keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: 0; } }
-
-    @media (max-aspect-ratio: 1/1), (max-width: 680px) {
-      .shll { padding-bottom: 1.75rem; }
-      .tools {
-        position: relative;
-        right: auto;
-        bottom: auto;
-        left: auto;
-        width: min(920px, calc(100% - 2rem));
-        margin: 0 auto 2rem;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: .5rem;
-        pointer-events: auto;
-      }
-      .socs { flex-direction: row; flex-wrap: wrap; gap: .45rem; }
-      .btn, .soc { width: 2.75rem; height: 2.75rem; border-radius: 12px; }
-      .pnl { bottom: 3.25rem; width: min(330px, calc(100vw - 1rem)); }
-    }
-
-    @media (max-width: 680px) {
-      .shll, .tools { width: min(100% - 1rem, 560px); }
-      .shll { padding-top: 2rem; }
-      .apps { grid-template-columns: 1fr; }
-      .hero { padding: 2rem 1.2rem; border-radius: 24px; }
-      .hdg { align-items: start; flex-direction: column; gap: .35rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>The Melon Project</title>
+<link rel=icon href=i.png>
+<style>
+:root,[data-t=mdk]{--bg:#203b40;--src:#2f4e53;--str:#37636a;--txt:#fff8ef;--mut:#d3e1df;--line:#50605f;--acc:#ff974b;--top:#585243;--shd:0 12px 28px #0716194d}
+:root{--rad:24px;--bdr:1px solid var(--line)}
+[data-t=light]{--bg:#e9eee7;--src:#f5f8f3;--str:#fff;--txt:#17231b;--mut:#607064;--line:#c7d0c8;--acc:#63bd46;--top:#c8e2bf;--shd:0 12px 28px #28582a4d}
+[data-t=dark]{--bg:#111318;--src:#1c1f28;--str:#202430;--txt:#f4f5f7;--mut:#a5aab7;--line:#3f424b;--acc:#62c7b2;--top:#25403f;--shd:0 12px 28px #1113184d}
+[data-t=mlt]{--bg:#cfe9e5;--src:#fff8ee;--str:#fff;--txt:#3d2920;--mut:#866b5d;--line:#cdbeb5;--acc:#f28a3d;--top:#d8d1bb;--shd:0 12px 28px #974f204d}
+[data-t=burn]{--bg:#000;--src:#080808;--str:#111;--txt:#fff;--mut:#bcbcbc;--line:#aaa;--acc:#fff;--top:#404040;--shd:0 12px 28px #3333334d}
+[data-t=aura]{--bg:#fff;--src:#f0f0f0;--str:#fff;--txt:#000;--mut:#888;--line:#000;--acc:#000;--top:#bfbfbf;--shd:0 12px 28px #0000004d}
+body.nob{--bdr:none}
+*{box-sizing:border-box}
+html{font-size:110%;min-height:100%}
+body{min-height:100vh;margin:0;overflow-x:hidden;color:var(--txt);background:radial-gradient(circle at 50% -10%,var(--top),var(--bg) 60rem) no-repeat var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:color .4s ease}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+.shll{width:min(920px,calc(100% - 2rem));margin:0 auto;padding:clamp(4rem,10vw,8rem) 0 7rem}
+.hero{position:relative;padding:clamp(2rem,6vw,4.5rem);overflow:hidden;contain:paint;text-align:center;border:var(--bdr);border-radius:32px;background:var(--src);box-shadow:var(--shd);animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.hero::after{position:absolute;width:18rem;height:18rem;top:-10rem;right:-5rem;content:"";border-radius:50%;background:radial-gradient(circle,var(--acc),transparent 70%);opacity:.16;pointer-events:none}
+.brnd{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;margin:0;font-size:clamp(2rem,6vw,4.2rem);letter-spacing:-.02em;line-height:1}
+.mln{display:grid;width:1.1em;height:1.1em;place-items:center;font-size:.82em;border-radius:30% 55% 34% 58%;background:var(--acc);box-shadow:0 0 0 .12em var(--acc);transform:rotate(-10deg);animation:bob 4s ease-in-out infinite}
+.intr{max-width:650px;margin:1.5rem auto 0;color:var(--mut);font-size:clamp(1rem,2vw,1.14rem);line-height:1.7}
+.hdg{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin:3.5rem .25rem 1rem}
+.hdg h2{margin:0;font-size:1.15rem;letter-spacing:-.02em}
+.hdg p{margin:0;color:var(--mut);font-size:.82rem}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;min-height:150px;padding:1.35rem;contain:content;border:var(--bdr);border-radius:var(--rad);background:var(--src);box-shadow:0 8px 20px #0000001f;transition:transform .25s ease,border-color .25s ease,background-color .25s ease;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.more:nth-child(odd){display:none}
+.card:nth-child(2){animation-delay:.08s}
+.card:nth-child(3){animation-delay:.16s}
+.card:nth-child(4){animation-delay:.24s}
+.card:nth-child(5){animation-delay:.32s}
+.card:nth-child(6){animation-delay:.4s}
+.card:nth-child(7){animation-delay:.48s}
+.card:nth-child(8){animation-delay:.56s}
+.card:not(.more):hover,.card:focus-within{border-color:var(--acc);background:var(--str);transform:translate3d(0,-5px,0)}
+.icon{display:grid;width:3.1rem;height:3.1rem;place-items:center;border:var(--bdr);border-radius:16px;background:var(--acc);font-size:1.45rem}
+.card h3{margin:0 0 .4rem;font-size:1.08rem}
+.card p{max-width:28ch;margin:0;color:var(--mut);font-size:.9rem;line-height:1.45}
+.arrw{color:var(--acc);font-size:1.3rem;transition:transform .25s ease}
+.card:not(.more):hover .arrw{transform:translate3d(4px,0,0)}
+.tools{position:fixed;right:1.25rem;bottom:1.25rem;left:1.25rem;z-index:5;display:flex;align-items:end;justify-content:space-between;pointer-events:none}
+.socs{display:flex;flex-direction:column;gap:.55rem}
+.wrap{position:relative}
+.socs,.wrap{pointer-events:auto}
+.btn,.soc{display:grid;width:3.18rem;height:3.18rem;place-items:center;color:var(--txt);border:var(--bdr);border-radius:14px;background:var(--src);box-shadow:0 8px 18px #0000002e;cursor:pointer;transition:transform .2s ease,color .2s ease,border-color .2s ease}
+.btn:hover,.soc:hover,.btn:focus-visible,.soc:focus-visible{color:var(--acc);border-color:var(--acc);outline:none;transform:translate3d(0,-3px,0)}
+.btn{font-size:1.18rem}
+.soc svg{width:1.3rem;height:1.3rem;fill:currentColor}
+.pnl{position:absolute;right:0;bottom:3.5rem;width:min(330px,calc(100vw - 2.5rem));padding:1.2rem;contain:content;border:var(--bdr);border-radius:20px;background:var(--str);box-shadow:var(--shd);opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,8px,0) scale(.97);transform-origin:bottom right;transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+.pnl.open{opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,0,0) scale(1);transition:opacity .2s ease,transform .2s ease,visibility 0s}
+.pnl h2{margin:0 0 1rem;font-size:1.1rem}
+.set{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0;border-top:var(--bdr)}
+.set label,.set span{font-size:.88rem}
+select,.mbtn{color:var(--txt);border:var(--bdr);border-radius:9px;padding:.45rem .55rem;background:var(--src)}
+select:disabled,.mbtn:disabled{opacity:.45;cursor:not-allowed}
+.ctl{display:flex;align-items:center;gap:.35rem;min-width:0}
+.ctl select{min-width:0;max-width:140px}
+.mbtn{padding:.45rem .6rem;line-height:1;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.mbtn:hover:not(:disabled),.mbtn:focus-visible:not(:disabled){color:var(--acc);border-color:var(--acc);outline:none}
+.mbtn[hidden]{display:none}
+.clr{width:100%;padding:.55rem .75rem;font-size:.88rem}
+.swch{position:relative;width:2.8rem;height:1.55rem}
+.swch input{width:0;height:0;opacity:0}
+.sld{position:absolute;inset:0;border-radius:2rem;background:var(--mut);cursor:pointer;transition:background-color .25s}
+.sld::before{position:absolute;width:1.15rem;height:1.15rem;left:.2rem;bottom:.2rem;content:"";border-radius:50%;background:var(--bg);transition:transform .25s}
+.swch input:checked+.sld{background:var(--acc)}
+.swch input:checked+.sld::before{transform:translate3d(1.25rem,0,0)}
+.prt{position:fixed;top:-2rem;left:0;z-index:10;display:none;pointer-events:none;contain:layout style;color:#000;font-size:1.2rem}
+.prt.run{display:block;animation:fall linear forwards}
+[data-t=aura] .hero,[data-t=aura] .card,[data-t=aura] .btn,[data-t=aura] .soc,[data-t=aura] .pnl{text-shadow:0 0 8px #000;border-color:#000;box-shadow:0 0 12px #00000080}
+[data-t=aura] .mln{animation:spin 1.7s linear infinite;box-shadow:0 0 0 .12em #000,0 0 10px #000000cc}
+.noa *,.noa *::before,.noa *::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+.noa .card:hover,.noa .card:focus-within,.noa .card:hover .arrw,.noa .btn:hover,.noa .soc:hover,.noa .btn:focus-visible,.noa .soc:focus-visible{transform:none}
+@keyframes rise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes bob{0%,100%{transform:rotate(-10deg) translate3d(0,0,0)}50%{transform:rotate(-4deg) translate3d(0,-5px,0)}}
+@keyframes spin{from{transform:rotate(-10deg)}to{transform:rotate(350deg)}}
+@keyframes fall{to{transform:translate3d(0,110vh,0) rotate(540deg);opacity:0}}
+@media(max-aspect-ratio:1/1),(max-width:680px){
+.shll{padding-bottom:1.75rem}
+.tools{position:relative;right:auto;bottom:auto;left:auto;width:min(920px,calc(100% - 2rem));margin:0 auto 2rem;flex-wrap:wrap;align-items:center;gap:.5rem;pointer-events:auto}
+.socs{flex-direction:row;flex-wrap:wrap;gap:.45rem}
+.btn,.soc{width:2.75rem;height:2.75rem;border-radius:12px}
+.pnl{bottom:3.25rem;width:min(330px,calc(100vw - 1rem))}
+}
+@media(max-width:680px){
+.shll,.tools{width:min(100% - 1rem,560px)}
+.shll{padding-top:2rem}
+.apps{grid-template-columns:1fr}
+.hero{padding:2rem 1.2rem;border-radius:24px}
+.hdg{align-items:start;flex-direction:column;gap:.35rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
-<body data-t="mdk">
-  <main class="shll">
-    <section class="hero" aria-labelledby="title">
-      <h1 class="brnd" id="title"><span class="mln" aria-hidden="true">🍈</span><span>The Melon Project</span></h1>
-      <p class="intr" data-i="intro">.</p>
-    </section>
-
-    <div class="hdg">
-      <h2 data-i="h2">.</h2>
-      <p data-i="hint">.</p>
-    </div>
-
-    <section class="apps" aria-label="Melon applications">
-      <a class="card" href="web/Melange.html">
-        <span class="icon" aria-hidden="true">🖼️</span>
-        <span><h3>Melange</h3><p data-i="mel">.</p></span>
-        <span class="arrw" aria-hidden="true">↗</span>
-      </a>
-      <a class="card" href="web/Memory.html">
-        <span class="icon" aria-hidden="true">💡</span>
-        <span><h3>Memory</h3><p data-i="mem">.</p></span>
-        <span class="arrw" aria-hidden="true">↗</span>
-      </a>
-      <a class="card" href="web/Themeditor.html">
-        <span class="icon" aria-hidden="true">🎨</span>
-        <span><h3>Themeditor</h3><p data-i="thm">.</p></span>
-        <span class="arrw" aria-hidden="true">↗</span>
-      </a>
-      <a class="card" href="web/Tamer.html">
-        <span class="icon" aria-hidden="true">⌚</span>
-        <span><h3>Tamer</h3><p data-i="tam">.</p></span>
-        <span class="arrw" aria-hidden="true">↗</span>
-      </a>
-      <a class="card" href="web/Sorry.html">
-        <span class="icon" aria-hidden="true">♟️</span>
-        <span><h3>Melon Sorry!</h3><p data-i="sor">.</p></span>
-        <span class="arrw" aria-hidden="true">↗</span>
-      </a>
-      <a class="card" href="web/Chess.html">
-        <span class="icon" aria-hidden="true">🐴</span>
-        <span><h3 data-i="chsT">Melon Chess</h3><p data-i="chs">.</p></span>
-        <span class="arrw" aria-hidden="true">↗</span>
-      </a>
-      <a class="card" href="web/Apples.html">
-        <span class="icon" aria-hidden="true">🍎</span>
-        <span><h3>Melons to Melons</h3><p data-i="apl">.</p></span>
-        <span class="arrw" aria-hidden="true">↗</span>
-      </a>
-      <a class="card more" href="web/">
-        <span class="icon" aria-hidden="true">🍈</span>
-        <span><h3 data-i="moreT">More soon</h3><p data-i="more">.</p></span>
-        <span class="arrw" aria-hidden="true">→</span>
-      </a>
-    </section>
-  </main>
-
-  <div class="tools">
-    <nav class="socs" aria-label="Social links">
-      <a class="soc" href="https://www.youtube.com/@cottongras5/" aria-label="YouTube" title="YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.7V8.3l6.4 3.7-6.4 3.7Z"/></svg>
-      </a>
-      <a class="soc" href="https://www.instagram.com/cottongras5/" aria-label="Instagram" title="Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5ZM17.5 6a1 1 0 1 1-1 1 1 1 0 0 1 1-1Z"/></svg>
-      </a>
-      <a class="soc" href="https://github.com/Cottongras5" aria-label="GitHub" title="GitHub">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.4-5.5-6a4.7 4.7 0 0 1 1.2-3.3c-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.3a11.3 11.3 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.6 1.6.2 2.9.1 3.2a4.7 4.7 0 0 1 1.2 3.3c0 4.6-2.8 5.7-5.5 6 .4.3.8 1 .8 2v3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
-      </a>
-      <a class="soc" href="https://open.spotify.com/artist/1bqA5mrXCGveTqfghw7Sxp" aria-label="Spotify" title="Spotify">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm4.8 15.2a.8.8 0 0 1-1.1.2c-3-1.8-6.7-2.2-11-1.2a.8.8 0 1 1-.4-1.5c4.8-1.4 8.9-1 12.2 1a.8.8 0 0 1 .3 1.5Zm1.4-3.1a1 1 0 0 1-1.3.3c-3.5-2.1-8.7-2.7-12.7-1.5a1 1 0 1 1-.6-1.8c4.6-1.4 10.3-.7 14.2 1.7a1 1 0 0 1 .4 1.3Zm.1-3.3C14.1 8 7.3 7.7 3.5 8.9a1.2 1.2 0 1 1-.7-2.3c4.4-1.3 11.8-1 16.2 1.6a1.2 1.2 0 0 1-.7 2.1Z"/></svg>
-      </a>
-      <a class="soc" href="https://www.tiktok.com/@cottongras5" aria-label="TikTok" title="TikTok">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3c.2 1.7 1.2 3.2 2.8 4.1 1 .6 2.1.9 3.2.9v3.2a9.6 9.6 0 0 1-3.2-.6v5.5a6.1 6.1 0 1 1-5.3-6v3.3a2.8 2.8 0 1 0 2 2.7V3h.5Z"/></svg>
-      </a>
-    </nav>
-
-    <div class="wrap">
-      <section class="pnl" id="pnl" aria-label="Settings">
-        <h2 data-i="set">Settings</h2>
-        <div class="set">
-          <label for="thm" data-i="thmL">Theme</label>
-          <div class="ctl">
-            <select id="thm">
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-              <option value="mlt">Melon Light</option>
-              <option value="mdk">Melon Dark</option>
-              <option value="crim">Crimson</option>
-              <option value="nebu">Nebula</option>
-              <option value="burn">Eyeburn</option>
-            </select>
-            <button class="mbtn" id="addT" type="button" aria-label="Import .melon">+</button>
-            <button class="mbtn" id="delT" type="button" aria-label="Remove .melon" hidden>×</button>
-            <input id="mln" type="file" accept=".melon" hidden>
-          </div>
-        </div>
-        <div class="set">
-          <label for="lang" data-i="langL">Language</label>
-          <div class="ctl">
-            <select id="lang">
-              <option value="en">English</option>
-              <option value="es">Español</option>
-            </select>
-            <button class="mbtn" id="addL" type="button" aria-label="Import .mlg">+</button>
-            <button class="mbtn" id="delL" type="button" aria-label="Remove .mlg" hidden>×</button>
-            <input id="mlg" type="file" accept=".mlg" hidden>
-          </div>
-        </div>
-        <div class="set">
-          <span data-i="auraL">Aura Guardians</span>
-          <label class="swch">
-            <input id="aura" type="checkbox">
-            <span class="sld"></span>
-          </label>
-        </div>
-        <div class="set">
-          <span data-i="noaL">Disable Animations</span>
-          <label class="swch">
-            <input id="noa" type="checkbox">
-            <span class="sld"></span>
-          </label>
-        </div>
-        <div class="set">
-          <button class="mbtn clr" id="clr" type="button" data-i="clr">Clear localStorage</button>
-        </div>
-      </section>
-      <button class="btn" id="btn" type="button" aria-label="Open settings" aria-expanded="false">⚙</button>
-    </div>
-  </div>
-
-  <script>
-    const app = "index";
-    const ls = localStorage;
-    const b = document.body;
-    const q = (s) => document.querySelector(s);
-    const btn = q("#btn");
-    const pnl = q("#pnl");
-    const thm = q("#thm");
-    const addT = q("#addT");
-    const delT = q("#delT");
-    const mln = q("#mln");
-    const lang = q("#lang");
-    const addL = q("#addL");
-    const delL = q("#delL");
-    const mlg = q("#mlg");
-    const aura = q("#aura");
-    const noa = q("#noa");
-    const clr = q("#clr");
-    const tok = ["bg", "src", "str", "txt", "mut", "line", "acc"];
-    let cst = JSON.parse(ls.getItem("thm") || "{}");
-    let langs = JSON.parse(ls.getItem("lang") || "{}");
-    let tmr = 0;
-
-    const tr = {
-      en: {
-        intro: "Lightweight and efficient tools made with care (and actually obedient workers), clean interfaces, and a healthy respect for your computer's hardware. No Node-shaped bloat required; just useful web apps that actually let your machine breathe. Your fans will thank you.",
-        h2: "Pick a melon, any melon",
-        hint: "All of it is Free and Open Source!",
-        mel: "A focused workspace for mixing ideas, notes, tasks and little sparks of limitless creativity, all stored locally.",
-        mem: "A calm place to keep track of the things worth remembering, without feeding a mysterious cloud. Ideal for people with short-term memory issues",
-        thm: "Tune colors, contrast, and atmosphere to create your own flavor of Melon. This will get you code you can use in your favorite Melon apps",
-        tam: "Create kitchen or workout timers to organize when to move, and when to tame your time. And say goodbye to those horrible adware wallet-eating playstore apps.",
-        sor: "The classic game of sweet revenge, but now even sweeter with our lightweight and free code. Make your memorable moments with your friends more juicy!",
-        chsT: "Melon Chess",
-        chs: "I know ch*ss.com exists but... nevermind lol. Chess and Checkers are now as juicy as a well planned checkmate!",
-        apl: "Find similarities between a topic (green) and a subject (red). You and your friends will decide who's right and who's wrong",
-        moreT: "More soon",
-        more: "The basket is still growing. If Cotton wants to get up, of course...",
-        set: "Settings", thmL: "Theme", langL: "Language", auraL: "Aura Guardians", noaL: "Disable Animations",
-        clr: "Clear localStorage", sure: "Delete all localStorage data?"
-      },
-      es: {
-        intro: "Herramientas ligeras y eficientes hechas con cuidado (y asistentes obedientes), interfaces limpias y respeto por el hardware de tu computadora. Sin bloatware en forma de Node: solo apps útiles para que la PC del tianguis sobreviva. Tus ventiladores te lo agradecerán",
-        h2: "Acá tenemos de las vainas buenas:",
-        hint: "Todo esto es gratis!",
-        mel: "Un espacio enfocado para mezclar ideas, notas, listas y pequeñas chispas de creatividad sin límites.",
-        mem: "Un lugar tranquilo para llevar rastro de tus recuerdos antes que se te olviden. Ideal para personas con problemas de memoria a corto plazo.",
-        thm: "Ajusta colores, contraste y ambiente para crear tu propio estilo de Melon. Esto te dará un código que puedes utilizar en tus apps de Melon favoritas.",
-        tam: "Crea temporizadores de cocina o entrenamiento para organizar cuándo moverte y cuándo domar tu tiempo. Y dile adiós a esas horribles apps de la Play Store llenas de anuncios que devoran tu cartera.",
-        sor: "El clásico juego de la dulce venganza, pero ahora aún más dulce con nuestro código ligero y gratuito. ¡Haz que tus momentos memorables con amigos sean más finos!",
-        chsT: "Melon Ajedrez y Damas",
-        chs: "Sé que ch*ss.com existe pero... no importa xd. Ahora estos juegos son de lo más ligero como el simio!",
-        apl: "Encuentra similitudes entre un tema (verde) y una cosa (rojo). Tú y tus amigos decidirán quién tiene la razón y quién le creyó a Lidia",
-        moreT: "Más apps",
-        more: "La lista sigue creciendo. Claro, si es que Cotton quiere trabajar...",
-        set: "Ajustes", thmL: "Tema", langL: "Idioma", auraL: "Guardianes del Aura", noaL: "Desactivar animaciones",
-        clr: "Limpiar localStorage", sure: "¿Borrar todos los datos de localStorage?"
-      }
-    };
-
-    function parse(raw) {
-      const out = { name: "", tr: {} };
-      for (const line of raw.split(/\r?\n/)) {
-        const m = line.trim().match(/^(@?[a-zA-Z0-9_-]+)\s+"((?:\\"|[^"])*)"$/);
-        if (!m) continue;
-        const val = m[2].replace(/\\"/g, '"').replace(/\\n/g, "\n");
-        if (m[1] === "@name") out.name = val;
-        else if (!m[1].startsWith("@")) out.tr[m[1]] = val;
-      }
-      return out;
-    }
-
-    function pThm(raw) {
-      const v = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      if (v.length < 7 || v.length > 8) return null;
-      const got = {};
-      for (let i = 0; i < 7; i += 1) {
-        if (!/^[0-9a-f]{6}$/i.test(v[i])) return null;
-        got[tok[i]] = `#${v[i]}`;
-      }
-      if (v[7]) {
-        if (!/^-?\d+\s+-?\d+\s+\d+\s+[0-9a-f]{8}$/i.test(v[7])) return null;
-        got.shd = v[7].replace(/([0-9a-f]{8})$/i, "#$1");
-      }
-      return got;
-    }
-
-    function opts() {
-      thm.querySelectorAll('option[value^="own:"]').forEach((el) => el.remove());
-      Object.entries(cst).forEach(([k, item]) => {
-        const opt = document.createElement("option");
-        opt.value = `own:${k}`;
-        opt.textContent = item.name;
-        thm.appendChild(opt);
-      });
-    }
-
-    function lOpts() {
-      lang.querySelectorAll('option[value^="own:"]').forEach((el) => el.remove());
-      Object.entries(langs[app] || {}).forEach(([k, item]) => {
-        const opt = document.createElement("option");
-        opt.value = `own:${k}`;
-        opt.textContent = item.name;
-        lang.appendChild(opt);
-      });
-    }
-
-    function dict(v = lang.value) {
-      return v.startsWith("own:") ? langs[app]?.[v.slice(4)]?.tr : tr[v];
-    }
-
-    function setL(v) {
-      const own = v.startsWith("own:") ? langs[app]?.[v.slice(4)] : null;
-      const code = own ? v.slice(4) : (tr[v] ? v : "en");
-      const val = own ? v : code;
-      const d = dict(val);
-      document.querySelectorAll("[data-i]").forEach((el) => {
-        el.textContent = d?.[el.dataset.i] ?? tr.en[el.dataset.i] ?? "";
-      });
-      document.documentElement.lang = code;
-      lang.value = val;
-      delL.hidden = !own;
-      ls.setItem("lng", val);
-    }
-
-    function drop() {
-      if (!aura.checked || noa.checked) return;
-      const p = document.createElement("span");
-      p.className = "prt";
-      p.textContent = ["✦", "✧", "·", "🍈", "!", "◌"][Math.floor(Math.random() * 6)];
-      p.style.left = `${Math.random() * 100}vw`;
-      p.style.animationDuration = `${.55 + Math.random() * .75}s`;
-      p.style.fontSize = `${.7 + Math.random() * 1.2}rem`;
-      b.appendChild(p);
-      p.addEventListener("animationend", () => p.remove());
-    }
-
-    function sync() {
-      if (aura.checked && !noa.checked) {
-        if (!tmr) tmr = setInterval(drop, 145);
-      } else if (tmr) {
-        clearInterval(tmr);
-        tmr = 0;
-      }
-    }
-
-    function setT(v) {
-      const own = v.startsWith("own:") ? cst[v.slice(4)] : null;
-      b.dataset.t = own ? "cst" : v;
-      tok.forEach((k) => {
-        b.style.removeProperty(`--${k}`);
-        if (own?.values[k]) b.style.setProperty(`--${k}`, own.values[k]);
-      });
-      b.style.removeProperty("--shd");
-      if (own) {
-        const s = own.values.shd;
-        b.style.setProperty("--shd", s ? s.replace(/^(-?\d+)\s+(-?\d+)\s+(\d+)\s+#?([0-9a-f]{8})$/i, "$1px $2px $3px #$4") : "0 12px 28px #0000004d");
-      }
-      if (v !== "aura") {
-        thm.value = v;
-        delT.hidden = !own;
-        ls.setItem("t", v);
-      }
-    }
-
-    btn.addEventListener("click", () => {
-      const open = pnl.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(open));
-    });
-
-    thm.addEventListener("change", () => setT(thm.value));
-    addT.addEventListener("click", () => mln.click());
-    mln.addEventListener("change", async () => {
-      const file = mln.files?.[0];
-      if (!file) return;
-      const vals = pThm(await file.text());
-      mln.value = "";
-      if (!vals) return;
-      const name = file.name.replace(/\.melon$/i, "") || "Theme";
-      const id = name.toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-|-$/g, "").slice(0, 32) || "cst";
-      cst[id] = { name, values: vals };
-      ls.setItem("thm", JSON.stringify(cst));
-      opts();
-      if (aura.checked) {
-        thm.value = `own:${id}`;
-        delT.hidden = false;
-        ls.setItem("pt", `own:${id}`);
-      } else {
-        setT(`own:${id}`);
-      }
-    });
-    delT.addEventListener("click", () => {
-      if (!thm.value.startsWith("own:")) return;
-      delete cst[thm.value.slice(4)];
-      ls.setItem("thm", JSON.stringify(cst));
-      opts();
-      if (aura.checked) {
-        thm.value = "mdk";
-        delT.hidden = true;
-        ls.setItem("pt", "mdk");
-      } else {
-        setT("mdk");
-      }
-    });
-
-    lang.addEventListener("change", () => setL(lang.value));
-    addL.addEventListener("click", () => mlg.click());
-    mlg.addEventListener("change", async () => {
-      const file = mlg.files?.[0];
-      if (!file) return;
-      const data = parse(await file.text());
-      mlg.value = "";
-      const id = file.name.replace(/\.mlg$/i, "").replace(new RegExp(`^${app}-`, "i"), "") || "custom";
-      langs[app] = langs[app] || {};
-      langs[app][id] = { name: data.name || id, tr: data.tr };
-      ls.setItem("lang", JSON.stringify(langs));
-      lOpts();
-      setL(`own:${id}`);
-    });
-    delL.addEventListener("click", () => {
-      if (!lang.value.startsWith("own:")) return;
-      delete langs[app]?.[lang.value.slice(4)];
-      ls.setItem("lang", JSON.stringify(langs));
-      lOpts();
-      setL("en");
-    });
-
-    aura.addEventListener("change", () => {
-      if (aura.checked) {
-        ls.setItem("pt", thm.value);
-        setT("aura");
-        for (let i = 0; i < 24; i += 1) setTimeout(drop, i * 55);
-      } else {
-        setT(ls.getItem("pt") || thm.value);
-      }
-      ls.setItem("aura", String(aura.checked));
-      sync();
-    });
-
-    noa.addEventListener("change", () => {
-      b.classList.toggle("noa", noa.checked);
-      ls.setItem("noa", String(noa.checked));
-      sync();
-    });
-
-    clr.addEventListener("click", () => {
-      if (!confirm(dict()?.sure ?? tr.en.sure)) return;
-      ls.clear();
-      location.reload();
-    });
-
-    window.addEventListener("storage", (e) => {
-      if (e.key === "thm") {
-        cst = JSON.parse(e.newValue || "{}");
-        const cur = thm.value;
-        opts();
-        if (cur.startsWith("own:") && !cst[cur.slice(4)]) {
-          if (aura.checked) {
-            thm.value = "mdk";
-            delT.hidden = true;
-            ls.setItem("pt", "mdk");
-          } else {
-            setT("mdk");
-          }
-        } else if (!aura.checked) {
-          setT(cur);
-        }
-      }
-      if (e.key === "lang") {
-        langs = JSON.parse(e.newValue || "{}");
-        const cur = lang.value;
-        lOpts();
-        if (cur.startsWith("own:") && !langs[app]?.[cur.slice(4)]) setL("en");
-        else setL(cur);
-      }
-    });
-
-    opts();
-    lOpts();
-
-    const sThm = ls.getItem("t");
-    const aThm = ["light", "dark", "mlt", "mdk", "crim", "nebu", "burn"];
-    const vThm = !sThm
-      ? "mdk"
-      : (!aThm.includes(sThm) && !cst[sThm.slice(4)])
-        ? "dark"
-        : sThm;
-    const rawL = ls.getItem("lng") || "en";
-    const vLang = rawL === "en" || rawL === "es" || (rawL.startsWith("own:") && langs[app]?.[rawL.slice(4)]) ? rawL : "en";
-    const vAura = ls.getItem("aura") === "true";
-    const vNoa = ls.getItem("noa") === "true";
-
-    thm.value = vThm;
-    delT.hidden = !vThm.startsWith("own:");
-    setT(vAura ? "aura" : vThm);
-    setL(vLang);
-    aura.checked = vAura;
-    noa.checked = vNoa;
-    b.classList.toggle("noa", vNoa);
-    sync();
-  </script>
+<body data-t=mdk class=nob>
+<main class=shll>
+<section class=hero aria-labelledby=title><h1 class=brnd id=title><span class=mln aria-hidden=true>🍈</span><span>The Melon Project</span></h1><p class=intr data-i=intro>.</p></section>
+<div class=hdg><h2 data-i=h2>.</h2><p data-i=hint>.</p></div>
+<section class=apps aria-label="Melon applications">
+<a class=card href=web/Melange.html><span class=icon aria-hidden=true>🖼️</span><span><h3>Melange</h3><p data-i=mel>.</p></span><span class=arrw aria-hidden=true>↗</span></a>
+<a class=card href=web/Memory.html><span class=icon aria-hidden=true>💡</span><span><h3>Memory</h3><p data-i=mem>.</p></span><span class=arrw aria-hidden=true>↗</span></a>
+<a class=card href=web/Themeditor.html><span class=icon aria-hidden=true>🎨</span><span><h3>Themeditor</h3><p data-i=thm>.</p></span><span class=arrw aria-hidden=true>↗</span></a>
+<a class=card href=web/Tamer.html><span class=icon aria-hidden=true>⌚</span><span><h3>Tamer</h3><p data-i=tam>.</p></span><span class=arrw aria-hidden=true>↗</span></a>
+<a class=card href=web/Sorry.html><span class=icon aria-hidden=true>♟️</span><span><h3>Melon Sorry!</h3><p data-i=sor>.</p></span><span class=arrw aria-hidden=true>↗</span></a>
+<a class=card href=web/Chess.html><span class=icon aria-hidden=true>🐴</span><span><h3 data-i=chsT>Melon Chess</h3><p data-i=chs>.</p></span><span class=arrw aria-hidden=true>↗</span></a>
+<a class=card href=web/Apples.html><span class=icon aria-hidden=true>🍎</span><span><h3>Melons to Melons</h3><p data-i=apl>.</p></span><span class=arrw aria-hidden=true>↗</span></a>
+<div class="card more"><span class=icon aria-hidden=true>🍈</span><span><h3 data-i=moreT>More soon</h3><p data-i=more>.</p></span><span class=arrw aria-hidden=true>→</span></div>
+</section>
+</main>
+<div class=tools>
+<nav class=socs aria-label="Social links">
+<a class=soc href=https://www.youtube.com/@cottongras5/ aria-label=YouTube title=YouTube><svg viewBox="0 0 24 24" aria-hidden=true><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.7V8.3l6.4 3.7-6.4 3.7Z"/></svg></a>
+<a class=soc href=https://www.instagram.com/cottongras5/ aria-label=Instagram title=Instagram><svg viewBox="0 0 24 24" aria-hidden=true><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5ZM17.5 6a1 1 0 1 1-1 1 1 1 0 0 1 1-1Z"/></svg></a>
+<a class=soc href=https://github.com/Cottongras5 aria-label=GitHub title=GitHub><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.4-5.5-6a4.7 4.7 0 0 1 1.2-3.3c-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.3a11.3 11.3 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.6 1.6.2 2.9.1 3.2a4.7 4.7 0 0 1 1.2 3.3c0 4.6-2.8 5.7-5.5 6 .4.3.8 1 .8 2v3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></a>
+<a class=soc href=https://open.spotify.com/artist/1bqA5mrXCGveTqfghw7Sxp aria-label=Spotify title=Spotify><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm4.8 15.2a.8.8 0 0 1-1.1.2c-3-1.8-6.7-2.2-11-1.2a.8.8 0 1 1-.4-1.5c4.8-1.4 8.9-1 12.2 1a.8.8 0 0 1 .3 1.5Zm1.4-3.1a1 1 0 0 1-1.3.3c-3.5-2.1-8.7-2.7-12.7-1.5a1 1 0 1 1-.6-1.8c4.6-1.4 10.3-.7 14.2 1.7a1 1 0 0 1 .4 1.3Zm.1-3.3C14.1 8 7.3 7.7 3.5 8.9a1.2 1.2 0 1 1-.7-2.3c4.4-1.3 11.8-1 16.2 1.6a1.2 1.2 0 0 1-.7 2.1Z"/></svg></a>
+<a class=soc href=https://www.tiktok.com/@cottongras5 aria-label=TikTok title=TikTok><svg viewBox="0 0 24 24" aria-hidden=true><path d="M15.5 3c.2 1.7 1.2 3.2 2.8 4.1 1 .6 2.1.9 3.2.9v3.2a9.6 9.6 0 0 1-3.2-.6v5.5a6.1 6.1 0 1 1-5.3-6v3.3a2.8 2.8 0 1 0 2 2.7V3h.5Z"/></svg></a>
+</nav>
+<div class=wrap>
+<section class=pnl id=pnl aria-label=Settings>
+<h2 data-i=set>Settings</h2>
+<div class=set><label for=thm data-i=thmL>Theme</label><div class=ctl><select id=thm><option value=light>Light</option><option value=dark>Dark</option><option value=mlt>Melon Light</option><option value=mdk>Melon Dark</option><option value=burn>Eyeburn</option></select><button class=mbtn id=addT type=button aria-label="Import .melon">+</button><button class=mbtn id=delT type=button aria-label="Remove .melon" hidden>×</button><input id=mln type=file accept=.melon hidden></div></div>
+<div class=set><label for=lang data-i=langL>Language</label><div class=ctl><select id=lang><option value=en>English</option><option value=es>Español</option></select><button class=mbtn id=addL type=button aria-label="Import .mlg">+</button><button class=mbtn id=delL type=button aria-label="Remove .mlg" hidden>×</button><input id=mlg type=file accept=.mlg hidden></div></div>
+<div class=set><span data-i=auraL>Aura Guardians</span><label class=swch><input id=aura type=checkbox><span class=sld></span></label></div>
+<div class=set><span data-i=bdrL>Show Borders</span><label class=swch><input id=brd type=checkbox><span class=sld></span></label></div>
+<div class=set><span data-i=noaL>Disable Animations</span><label class=swch><input id=noa type=checkbox><span class=sld></span></label></div>
+<div class=set><button class="mbtn clr" id=clr type=button data-i=clr>Clear localStorage</button></div>
+</section>
+<button class=btn id=btn type=button aria-label="Open settings" aria-expanded=false>⚙</button>
+</div>
+</div>
+<script>
+const app="index",ls=localStorage,b=document.body,q=s=>document.querySelector(s),btn=q("#btn"),pnl=q("#pnl"),thm=q("#thm"),addT=q("#addT"),delT=q("#delT"),mln=q("#mln"),lang=q("#lang"),addL=q("#addL"),delL=q("#delL"),mlg=q("#mlg"),aura=q("#aura"),brd=q("#brd"),noa=q("#noa"),clr=q("#clr"),tok=["bg","src","str","txt","mut","line","acc"],iEls=[...document.querySelectorAll("[data-i]")],rm=matchMedia("(prefers-reduced-motion: reduce)"),jGet=k=>{try{return JSON.parse(ls.getItem(k)||"{}")}catch{return{}}},sSet=(k,v)=>{try{ls.setItem(k,v)}catch{}};
+let cst=jGet("thm"),langs=jGet("lang"),tmr=0,pool=[],pIdx=0;
+const tr={en:{intro:"Lightweight and efficient tools made with care (and actually obedient workers), clean interfaces, and a healthy respect for your computer's hardware. No Node-shaped bloat required; just useful web apps that actually let your machine breathe. Your fans will thank you.",h2:"Pick a melon, any melon",hint:"All of it is Free and Open Source!",mel:"A focused workspace for mixing ideas, notes, tasks and little sparks of limitless creativity, all stored locally.",mem:"A calm place to keep track of the things worth remembering, without feeding a mysterious cloud. Ideal for people with short-term memory issues",thm:"Tune colors, contrast, and atmosphere to create your own flavor of Melon. This will get you code you can use in your favorite Melon apps",tam:"Create kitchen or workout timers to organize when to move, and when to tame your time. And say goodbye to those horrible adware wallet-eating playstore apps.",sor:"The classic game of sweet revenge, but now even sweeter with our lightweight and free code. Make your memorable moments with your friends more juicy!",chsT:"Melon Chess",chs:"I know ch*ss.com exists but... nevermind lol. Chess and Checkers are now as juicy as a well planned checkmate!",apl:"Find similarities between a topic (green) and a subject (red). You and your friends will decide who's right and who's wrong",moreT:"More soon",more:"The basket is still growing. If Cotton wants to get up, of course...",set:"Settings",thmL:"Theme",langL:"Language",auraL:"Aura Guardians",bdrL:"Show Borders",noaL:"Disable Animations",clr:"Clear localStorage",sure:"Delete all localStorage data?"},es:{intro:"Herramientas ligeras y eficientes hechas con cuidado (y asistentes obedientes), interfaces limpias y respeto por el hardware de tu computadora. Sin bloatware en forma de Node: solo apps útiles para que la PC del tianguis sobreviva. Tus ventiladores te lo agradecerán",h2:"Acá tenemos de las vainas buenas:",hint:"Todo esto es gratis!",mel:"Un espacio enfocado para mezclar ideas, notas, listas y pequeñas chispas de creatividad sin límites.",mem:"Un lugar tranquilo para llevar rastro de tus recuerdos antes que se te olviden. Ideal para personas con problemas de memoria a corto plazo.",thm:"Ajusta colores, contraste y ambiente para crear tu propio estilo de Melon. Esto te dará un código que puedes utilizar en tus apps de Melon favoritas.",tam:"Crea temporizadores de cocina o entrenamiento para organizar cuándo moverte y cuándo domar tu tiempo. Y dile adiós a esas horribles apps de la Play Store llenas de anuncios que devoran tu cartera.",sor:"El clásico juego de la dulce venganza, pero ahora aún más dulce con nuestro código ligero y gratuito. ¡Haz que tus momentos memorables con amigos sean más finos!",chsT:"Melon Ajedrez y Damas",chs:"Sé que ch*ss.com existe pero... no importa xd. Ahora estos juegos son de lo más ligero como el simio!",apl:"Encuentra similitudes entre un tema (verde) y una cosa (rojo). Tú y tus amigos decidirán quién tiene la razón y quién le creyó a Lidia",moreT:"Más apps",more:"La lista sigue creciendo. Claro, si es que Cotton quiere trabajar...",set:"Ajustes",thmL:"Tema",langL:"Idioma",auraL:"Guardianes del Aura",bdrL:"Mostrar bordes",noaL:"Desactivar animaciones",clr:"Limpiar localStorage",sure:"¿Borrar todos los datos de localStorage?"}};
+function mix(a,z){let n=parseInt(a.slice(1),16),m=parseInt(z.slice(1),16),r=Math.round(((n>>16)&255)*.25+((m>>16)&255)*.75),g=Math.round(((n>>8)&255)*.25+((m>>8)&255)*.75),c=Math.round((n&255)*.25+(m&255)*.75);return"#"+((1<<24)|(r<<16)|(g<<8)|c).toString(16).slice(1)}
+function parse(raw){let out={name:"",tr:{}};for(let l of raw.split(/\r?\n/)){let m=l.trim().match(/^(@?[a-zA-Z0-9_-]+)\s+"((?:\\"|[^"])*)"$/);if(!m)continue;let v=m[2].replace(/\\"/g,'"').replace(/\\n/g,"\n");m[1]==="@name"?out.name=v:!m[1].startsWith("@")&&(out.tr[m[1]]=v)}return out}
+function pThm(raw){let v=raw.split(/\r?\n/).map(l=>l.trim()).filter(Boolean),got={};if(v.length<7||v.length>8)return null;for(let i=0;i<7;i++){if(!/^[0-9a-f]{6}$/i.test(v[i]))return null;got[tok[i]]="#"+v[i]}if(v[7]){if(!/^-?\d+\s+-?\d+\s+\d+\s+[0-9a-f]{8}$/i.test(v[7]))return null;got.shd=v[7].replace(/([0-9a-f]{8})$/i,"#$1")}return got}
+function opts(){thm.querySelectorAll('option[value^="own:"]').forEach(el=>el.remove());let f=document.createDocumentFragment();Object.entries(cst).forEach(([k,item])=>{let opt=document.createElement("option");opt.value=`own:${k}`;opt.textContent=item.name;f.appendChild(opt)});thm.appendChild(f)}
+function lOpts(){lang.querySelectorAll('option[value^="own:"]').forEach(el=>el.remove());let f=document.createDocumentFragment();Object.entries(langs[app]||{}).forEach(([k,item])=>{let opt=document.createElement("option");opt.value=`own:${k}`;opt.textContent=item.name;f.appendChild(opt)});lang.appendChild(f)}
+function dict(v=lang.value){return v.startsWith("own:")?langs[app]?.[v.slice(4)]?.tr:tr[v]}
+function setL(v){let own=v.startsWith("own:")?langs[app]?.[v.slice(4)]:null,code=own?v.slice(4):tr[v]?v:"en",val=own?v:code,d=dict(val);iEls.forEach(el=>{el.textContent=d?.[el.dataset.i]??tr.en[el.dataset.i]??""});document.documentElement.lang=code;lang.value=val;delL.hidden=!own;sSet("lng",val)}
+function drop(){if(!aura.checked||noa.checked||rm.matches||document.hidden)return;if(!pool.length){let f=document.createDocumentFragment();for(let i=0;i<24;i++){let s=document.createElement("span");s.className="prt";s.addEventListener("animationend",()=>s.classList.remove("run"));pool.push(s);f.appendChild(s)}b.appendChild(f)}let p=pool[pIdx];pIdx=(pIdx+1)%pool.length;p.classList.remove("run");p.textContent=["✦","✧","·","🍈","!","◌"][Math.floor(Math.random()*6)];p.style.left=Math.random()*100+"vw";p.style.animationDuration=.55+Math.random()*.75+"s";p.style.fontSize=.7+Math.random()*1.2+"rem";void p.offsetWidth;p.classList.add("run")}
+function sync(){aura.checked&&!noa.checked&&!rm.matches&&!document.hidden?tmr||(tmr=setInterval(drop,145)):tmr&&(clearInterval(tmr),tmr=0);(!aura.checked||noa.checked||rm.matches)&&pool.forEach(p=>p.classList.remove("run"))}
+function setT(v){let own=v.startsWith("own:")?cst[v.slice(4)]:null;b.dataset.t=own?"cst":v;tok.forEach(k=>{b.style.removeProperty(`--${k}`);own?.values[k]&&b.style.setProperty(`--${k}`,own.values[k])});b.style.removeProperty("--top");b.style.removeProperty("--shd");if(own){b.style.setProperty("--top",mix(own.values.acc,own.values.bg));let s=own.values.shd;b.style.setProperty("--shd",s?s.replace(/^(-?\d+)\s+(-?\d+)\s+(\d+)\s+#?([0-9a-f]{8})$/i,"$1px $2px $3px #$4"):"0 12px 28px #0000004d")}v!=="aura"&&(thm.value=v,delT.hidden=!own,sSet("t",v))}
+function setB(on){brd.checked=on;b.classList.toggle("nob",!on);sSet("brd",String(on))}
+btn.addEventListener("click",()=>{btn.setAttribute("aria-expanded",String(pnl.classList.toggle("open")))});
+thm.addEventListener("change",()=>setT(thm.value));
+addT.addEventListener("click",()=>mln.click());
+mln.addEventListener("change",async()=>{let file=mln.files?.[0];if(!file)return;let vals=pThm(await file.text());mln.value="";if(!vals)return;let name=file.name.replace(/\.melon$/i,"")||"Theme",id=name.toLowerCase().replace(/[^a-z0-9_-]+/g,"-").replace(/^-|-$/g,"").slice(0,32)||"cst";cst[id]={name,values:vals};sSet("thm",JSON.stringify(cst));opts();aura.checked?(thm.value=`own:${id}`,delT.hidden=!1,sSet("pt",`own:${id}`)):setT(`own:${id}`)});
+delT.addEventListener("click",()=>{if(!thm.value.startsWith("own:"))return;delete cst[thm.value.slice(4)];sSet("thm",JSON.stringify(cst));opts();aura.checked?(thm.value="mdk",delT.hidden=!0,sSet("pt","mdk")):setT("mdk")});
+lang.addEventListener("change",()=>setL(lang.value));
+addL.addEventListener("click",()=>mlg.click());
+mlg.addEventListener("change",async()=>{let file=mlg.files?.[0];if(!file)return;let data=parse(await file.text());mlg.value="";let id=file.name.replace(/\.mlg$/i,"").replace(new RegExp(`^${app}-`,"i"),"")||"custom";langs[app]=langs[app]||{};langs[app][id]={name:data.name||id,tr:data.tr};sSet("lang",JSON.stringify(langs));lOpts();setL(`own:${id}`)});
+delL.addEventListener("click",()=>{if(!lang.value.startsWith("own:"))return;delete langs[app]?.[lang.value.slice(4)];sSet("lang",JSON.stringify(langs));lOpts();setL("en")});
+aura.addEventListener("change",()=>{let on=aura.checked;thm.disabled=addT.disabled=delT.disabled=on;if(on){sSet("pt",thm.value);setT("aura");for(let i=0;i<24;i++)setTimeout(drop,i*55)}else setT(ls.getItem("pt")||thm.value);sSet("aura",String(on));sync()});
+brd.addEventListener("change",()=>setB(brd.checked));
+noa.addEventListener("change",()=>{b.classList.toggle("noa",noa.checked);sSet("noa",String(noa.checked));sync()});
+clr.addEventListener("click",()=>{confirm(dict()?.sure??tr.en.sure)&&(ls.clear(),location.reload())});
+document.addEventListener("visibilitychange",sync);
+rm.addEventListener("change",sync);
+addEventListener("storage",e=>{if(e.key==="thm"){cst=jGet("thm");let cur=thm.value;opts();cur.startsWith("own:")&&!cst[cur.slice(4)]?aura.checked?(thm.value="mdk",delT.hidden=!0,sSet("pt","mdk")):setT("mdk"):!aura.checked&&setT(cur)}if(e.key==="lang"){langs=jGet("lang");let cur=lang.value;lOpts();setL(cur.startsWith("own:")&&!langs[app]?.[cur.slice(4)]?"en":cur)}if(e.key==="aura"&&e.newValue!==null){let on=e.newValue==="true";aura.checked=thm.disabled=addT.disabled=delT.disabled=on;setT(on?"aura":ls.getItem("pt")||thm.value);sync()}if(e.key==="brd"&&e.newValue!==null)setB(e.newValue==="true")});
+opts();lOpts();
+const sThm=ls.getItem("t"),aThm=["light","dark","mlt","mdk","burn"],vThm=!sThm?"mdk":!aThm.includes(sThm)&&!cst[sThm.slice(4)]?"dark":sThm,rawL=ls.getItem("lng")||"en",vLang=rawL==="en"||rawL==="es"||rawL.startsWith("own:")&&langs[app]?.[rawL.slice(4)]?rawL:"en",vAura=ls.getItem("aura")==="true",vNoa=ls.getItem("noa")==="true";
+thm.value=vThm;delT.hidden=!vThm.startsWith("own:");setT(vAura?"aura":vThm);setL(vLang);aura.checked=thm.disabled=addT.disabled=delT.disabled=vAura;setB(ls.getItem("brd")==="true");noa.checked=vNoa;b.classList.toggle("noa",vNoa);sync();
+</script>
 </body>
 </html>
-```[cite: 1]
