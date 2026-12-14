@@ -1,27 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang=en>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
 <title>Sorry!</title>
-<link rel="icon" href="sorry.png">
+<link rel=icon href=sorry.png>
 <style>
-:root,[data-t="mdk"]{
-  --bg:#203b40;--src:#2f4e53;--str:#37636a;--txt:#fff8ef;--mut:#d3e1df;--line:#50605f;--acc:#ff974b;--shd:0 14px 30px #07161959;
-  --p1:#ff4b4b;--p2:#3b82f6;--p3:#4cc95b;--p4:#ffd166;--sp:1;
-  --bdr:1px solid color-mix(in srgb,var(--line) 74%,#fff 26%);
-  --gl:linear-gradient(180deg,#ffffff2b 0%,#ffffff06 48%,transparent 50%);
-  --gla:linear-gradient(180deg,#ffffff6b 0%,#ffffff17 48%,transparent 50%),linear-gradient(180deg,color-mix(in srgb,var(--acc) 85%,#fff 15%),var(--acc));
-}
-[data-t="light"]{--bg:#e9eee7;--src:#f5f8f3;--str:#fff;--txt:#17231b;--mut:#607064;--line:#c7d0c8;--acc:#63bd46;--shd:0 14px 30px #28582a33}
-[data-t="dark"]{--bg:#111318;--src:#1c1f28;--str:#202430;--txt:#f4f5f7;--mut:#a5aab7;--line:#3f424b;--acc:#62c7b2;--shd:0 14px 30px #00000066}
-[data-t="mlt"]{--bg:#cfe9e5;--src:#fff8ee;--str:#fff;--txt:#3d2920;--mut:#866b5d;--line:#cdbeb5;--acc:#f28a3d;--shd:0 14px 30px #974f2036}
-[data-t="burn"]{--bg:#000;--src:#080808;--str:#111;--txt:#fff;--mut:#bcbcbc;--line:#aaa;--acc:#fff;--shd:0 14px 30px #33333359}
-[data-t="aura"]{--bg:#fff;--src:#f0f0f0;--str:#fff;--txt:#000;--mut:#888;--line:#000;--acc:#000;--shd:0 0 8px #000}
+:root,[data-t=mdk]{--bg:#203b40;--src:#2f4e53;--str:#37636a;--txt:#fff8ef;--mut:#d3e1df;--line:#50605f;--acc:#ff974b;--shd:0 14px 30px #07161959;--p1:#ff4b4b;--p2:#3b82f6;--p3:#4cc95b;--p4:#ffd166;--sp:1}
+[data-t=light]{--bg:#e9eee7;--src:#f5f8f3;--str:#fff;--txt:#17231b;--mut:#607064;--line:#c7d0c8;--acc:#63bd46;--shd:0 14px 30px #28582a33}
+[data-t=dark]{--bg:#111318;--src:#1c1f28;--str:#202430;--txt:#f4f5f7;--mut:#a5aab7;--line:#3f424b;--acc:#62c7b2;--shd:0 14px 30px #00000066}
+[data-t=mlt]{--bg:#cfe9e5;--src:#fff8ee;--str:#fff;--txt:#3d2920;--mut:#866b5d;--line:#cdbeb5;--acc:#f28a3d;--shd:0 14px 30px #974f2036}
+[data-t=burn]{--bg:#000;--src:#080808;--str:#111;--txt:#fff;--mut:#bcbcbc;--line:#aaa;--acc:#fff;--shd:0 14px 30px #33333359}
+[data-t=aura]{--bg:#fff;--src:#f0f0f0;--str:#fff;--txt:#000;--mut:#888;--line:#000;--acc:#000;--shd:0 0 8px #000}
 
 *{box-sizing:border-box}
 html{height:100%;font-size:110%}
 body{
+  --bdr:1px solid color-mix(in srgb,var(--line) 74%,#fff 26%);
+  --gl:linear-gradient(180deg,#ffffff2b 0%,#ffffff06 48%,transparent 50%);
+  --gla:linear-gradient(180deg,#ffffff6b 0%,#ffffff17 48%,transparent 50%),linear-gradient(180deg,color-mix(in srgb,var(--acc) 85%,#fff 15%),var(--acc));
   position:relative;height:100dvh;margin:0;overflow:hidden;padding:1rem;
   color:var(--txt);background:var(--bg) radial-gradient(circle at 50% -10%,#ffffff33 0%,#0000002e 65rem) no-repeat;
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -219,7 +216,7 @@ select{min-width:0;max-width:9.2rem;padding:.42rem .55rem}
 .pdot{display:grid;place-items:center;width:1.1rem;height:1.1rem;flex-shrink:0}
 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;padding-top:.4rem}
 .cbox{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.45rem;border:var(--bdr);border-radius:13px;background:var(--gl),var(--src);box-shadow:inset 0 1px 0 #ffffff33;font-size:.75rem;color:var(--mut)}
-.cbox input[type="color"]{width:2.2rem;height:2.2rem;padding:0;border:none;border-radius:50%;background:transparent;cursor:pointer}
+.cbox input[type=color]{width:2.2rem;height:2.2rem;padding:0;border:none;border-radius:50%;background:transparent;cursor:pointer}
 .sbox{cursor:pointer;transition:transform .15s,border-color .15s}
 .sbox:hover{border-color:var(--acc);transform:translateY(-2px)}
 .sico{width:2.4rem;height:2.4rem;display:grid;place-items:center}
@@ -244,8 +241,8 @@ select{min-width:0;max-width:9.2rem;padding:.42rem .55rem}
 
 body.nob{--bdr:none}
 body.nob :is(.bfr,.cell,.cell.safe,.cell.hom,.cell.strt,.slid,.wico){border:none}
-body[data-t="aura"]:not(.nob) :is(.shll,.hitem,.ibtn,.hub,.mbox){border-color:#000}
-[data-t="aura"] :is(.shll,.hitem,.ibtn,.hub,.mbox){box-shadow:0 0 8px #000;text-shadow:0 0 8px #000}
+body[data-t=aura]:not(.nob) :is(.shll,.hitem,.ibtn,.hub,.mbox){border-color:#000}
+[data-t=aura] :is(.shll,.hitem,.ibtn,.hub,.mbox){box-shadow:0 0 8px #000;text-shadow:0 0 8px #000}
 .aur{--txt:#00f;--mut:#00f;--sp:.5}
 .aur :not(.arw){color:#00f!important}
 .noa *,.noa *::before,.noa *::after{animation:none!important;transition:none!important}
@@ -296,112 +293,114 @@ body[data-t="aura"]:not(.nob) :is(.shll,.hitem,.ibtn,.hub,.mbox){border-color:#0
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body data-t="mdk" class="nob">
-<div class="pbox" id="pbx" aria-hidden="true"></div>
-<div class="pbox fxbox" id="fx" aria-hidden="true"></div>
+<body data-t=mdk class=nob>
+<div class=pbox id=pbx aria-hidden=true></div>
+<div class="pbox fxbox" id=fx aria-hidden=true></div>
 
-<main class="shll" id="menu">
-  <h1 class="brnd"><span class="mln" aria-hidden="true">♟️</span><span>Sorry!</span></h1>
-  <p class="sub" data-i="sub">The classic game of sweet revenge, lightweight and ready for any machine.</p>
-  <div class="mbtns">
-    <button class="mbtn pri" id="bnew" type="button" data-i="new">New Game</button>
-    <button class="mbtn" id="bcnt" type="button" data-i="cnt" disabled>Continue</button>
-    <button class="mbtn" id="bset" type="button" data-i="set">Settings</button>
+<main class=shll id=menu>
+  <h1 class=brnd><span class=mln aria-hidden=true>♟️</span><span>Sorry!</span></h1>
+  <p class=sub data-i=sub>The classic game of sweet revenge, lightweight and ready for any machine.</p>
+  <div class=mbtns>
+    <button class="mbtn pri" id=bnew type=button data-i=new>New Game</button>
+    <button class=mbtn id=bcnt type=button data-i=cnt disabled>Continue</button>
+    <button class=mbtn id=bset type=button data-i=set>Settings</button>
   </div>
 </main>
 
-<aside class="hrail hide" id="hcnt" aria-label="Home counters"></aside>
+<aside class="hrail hide" id=hcnt aria-label="Home counters"></aside>
 
-<section class="wrap hide" id="game" aria-label="Game board">
-  <header class="hbar">
-    <button class="ibtn" id="bhom" type="button" aria-label="Menu">⌂</button>
-    <button class="ibtn" id="bgs" type="button" aria-label="Settings">⚙</button>
+<section class="wrap hide" id=game aria-label="Game board">
+  <header class=hbar>
+    <button class=ibtn id=bhom type=button data-t=mnu aria-label=Menu>⌂</button>
+    <button class=ibtn id=bgs type=button data-t=set aria-label=Settings>⚙</button>
   </header>
-  <div class="bfr"><div class="brd" id="brd"></div></div>
+  <div class=bfr><div class=brd id=brd></div></div>
 </section>
 
-<div class="mod hide" id="newm" role="dialog" aria-modal="true">
-  <div class="mbox">
-    <div class="mhd"><h2 data-i="new">New Game</h2><button class="ibtn" id="clsn" type="button">✕</button></div>
-    <div class="set"><span data-i="mode">Mode</span><div class="seg" id="mcnt"><button class="sbtn act" data-v="norm" type="button" data-i="norm">Normal</button><button class="sbtn" data-v="ser" type="button" data-i="ser">Serious</button></div></div>
-    <div class="set"><span data-i="plrs">Players</span><div class="seg" id="pcnt"><button class="sbtn act" data-v="2" type="button">2</button><button class="sbtn" data-v="3" type="button">3</button><button class="sbtn" data-v="4" type="button">4</button></div></div>
-    <div class="set"><span data-i="pwns">Pawns per player</span><div class="seg" id="wcnt"><button class="sbtn" data-v="1" type="button">1</button><button class="sbtn" data-v="2" type="button">2</button><button class="sbtn" data-v="3" type="button">3</button><button class="sbtn act" data-v="4" type="button">4</button></div></div>
-    <div class="set" style="justify-content:center;gap:.75rem" id="prev"></div>
-    <button class="mbtn pri" id="go" type="button" style="margin-top:.8rem" data-i="strt">Start</button>
+<div class="mod hide" id=newm role=dialog aria-modal=true>
+  <div class=mbox>
+    <div class=mhd><h2 data-i=new>New Game</h2><button class=ibtn id=clsn type=button data-t=cls aria-label=Close>✕</button></div>
+    <div class=set><span data-i=mode>Mode</span><div class=seg id=mcnt><button class="sbtn act" data-v=norm type=button data-i=norm>Normal</button><button class=sbtn data-v=ser type=button data-i=ser>Serious</button></div></div>
+    <div class=set><span data-i=plrs>Players</span><div class=seg id=pcnt><button class="sbtn act" data-v=2 type=button>2</button><button class=sbtn data-v=3 type=button>3</button><button class=sbtn data-v=4 type=button>4</button></div></div>
+    <div class=set><span data-i=pwns>Pawns per player</span><div class=seg id=wcnt><button class=sbtn data-v=1 type=button>1</button><button class=sbtn data-v=2 type=button>2</button><button class=sbtn data-v=3 type=button>3</button><button class="sbtn act" data-v=4 type=button>4</button></div></div>
+    <div class=set style=justify-content:center;gap:.75rem id=prev></div>
+    <button class="mbtn pri" id=go type=button style=margin-top:.8rem data-i=strt>Start</button>
   </div>
 </div>
 
-<div class="mod hide" id="setm" role="dialog" aria-modal="true">
-  <div class="mbox">
-    <div class="mhd"><h2 data-i="set">Settings</h2><button class="ibtn" id="clss" type="button">✕</button></div>
-    <div class="set">
-      <label for="sthm" data-i="thm">Theme</label>
-      <div class="ctl">
-        <select id="sthm">
-          <option value="light">Light</option><option value="dark">Dark</option>
-          <option value="mlt">Melon Light</option><option value="mdk">Melon Dark</option><option value="burn">Eyeburn</option>
+<div class="mod hide" id=setm role=dialog aria-modal=true>
+  <div class=mbox>
+    <div class=mhd><h2 data-i=set>Settings</h2><button class=ibtn id=clss type=button data-t=cls aria-label=Close>✕</button></div>
+    <div class=set>
+      <label for=sthm data-i=thm>Theme</label>
+      <div class=ctl>
+        <select id=sthm>
+          <option value=light>Light</option><option value=dark>Dark</option>
+          <option value=mlt>Melon Light</option><option value=mdk>Melon Dark</option><option value=burn>Eyeburn</option>
         </select>
-        <button class="abtn" id="addT" type="button" aria-label="Import .melon">+</button>
-        <button class="abtn" id="delT" type="button" aria-label="Remove .melon" hidden>×</button>
-        <input id="mln" type="file" accept=".melon" hidden>
+        <button class=abtn id=addT type=button aria-label="Import .melon">+</button>
+        <button class=abtn id=delT type=button aria-label="Remove .melon" hidden>×</button>
+        <input id=mln type=file accept=.melon hidden>
       </div>
     </div>
-    <div class="set">
-      <label for="slng" data-i="lng">Language</label>
-      <div class="ctl">
-        <select id="slng"><option value="en">English</option><option value="es">Español</option></select>
-        <button class="abtn" id="addL" type="button" aria-label="Import .mlg">+</button>
-        <button class="abtn" id="delL" type="button" aria-label="Remove .mlg" hidden>×</button>
-        <input id="mlg" type="file" accept=".mlg" hidden>
+    <div class=set>
+      <label for=slng data-i=lng>Language</label>
+      <div class=ctl>
+        <select id=slng><option value=en>English</option><option value=es>Español</option></select>
+        <button class=abtn id=addL type=button aria-label="Import .mlg">+</button>
+        <button class=abtn id=delL type=button aria-label="Remove .mlg" hidden>×</button>
+        <input id=mlg type=file accept=.mlg hidden>
       </div>
     </div>
-    <div class="set"><span data-i="aur">Aura Guardians</span><label class="swch"><input id="saur" type="checkbox"><span class="slid"></span></label></div>
-    <div class="set"><span data-i="bdr">Show Borders</span><label class="swch"><input id="sbrd" type="checkbox"><span class="slid"></span></label></div>
-    <div class="set"><span data-i="noa">Disable Animations</span><label class="swch"><input id="snoa" type="checkbox"><span class="slid"></span></label></div>
-    <div class="set" style="flex-direction:column;align-items:stretch">
-      <div style="display:flex;justify-content:space-between;align-items:center"><span data-i="pcol">Player Colors</span><button class="rst" id="rstc" type="button" data-i="rst">Reset</button></div>
-      <div class="cols">
-        <label class="cbox"><span>P1</span><input id="p1c" type="color"></label><label class="cbox"><span>P2</span><input id="p2c" type="color"></label>
-        <label class="cbox"><span>P3</span><input id="p3c" type="color"></label><label class="cbox"><span>P4</span><input id="p4c" type="color"></label>
+    <div class=set><label for=saur data-i=aur>Aura Guardians</label><label class=swch><input id=saur type=checkbox><span class=slid></span></label></div>
+    <div class=set><label for=sbrd data-i=bdr>Show Borders</label><label class=swch><input id=sbrd type=checkbox><span class=slid></span></label></div>
+    <div class=set><label for=snoa data-i=noa>Disable Animations</label><label class=swch><input id=snoa type=checkbox><span class=slid></span></label></div>
+    <div class=set style=flex-direction:column;align-items:stretch>
+      <div style=display:flex;justify-content:space-between;align-items:center><span data-i=pcol>Player Colors</span><button class=rst id=rstc type=button data-i=rst>Reset</button></div>
+      <div class=cols>
+        <label class=cbox><span>P1</span><input id=p1c type=color></label><label class=cbox><span>P2</span><input id=p2c type=color></label>
+        <label class=cbox><span>P3</span><input id=p3c type=color></label><label class=cbox><span>P4</span><input id=p4c type=color></label>
       </div>
     </div>
-    <div class="set" style="flex-direction:column;align-items:stretch">
-      <div style="display:flex;justify-content:space-between;align-items:center"><span data-i="pshp">Pawn Shapes</span><button class="rst" id="rsts" type="button" data-i="rst">Reset</button></div>
-      <div class="cols">
-        <button class="cbox sbox" id="p1s" type="button"></button><button class="cbox sbox" id="p2s" type="button"></button>
-        <button class="cbox sbox" id="p3s" type="button"></button><button class="cbox sbox" id="p4s" type="button"></button>
+    <div class=set style=flex-direction:column;align-items:stretch>
+      <div style=display:flex;justify-content:space-between;align-items:center><span data-i=pshp>Pawn Shapes</span><button class=rst id=rsts type=button data-i=rst>Reset</button></div>
+      <div class=cols>
+        <button class="cbox sbox" id=p1s type=button></button><button class="cbox sbox" id=p2s type=button></button>
+        <button class="cbox sbox" id=p3s type=button></button><button class="cbox sbox" id=p4s type=button></button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="mod hide" id="winm" role="dialog" aria-modal="true">
-  <div class="mbox" style="text-align:center">
-    <div class="wico" id="wico">🏆</div>
-    <h2 id="wtxt" style="margin:0 0 .45rem;font-size:1.55rem">Player 1 Wins!</h2>
-    <p style="margin:0 0 1.4rem;color:var(--mut);font-size:.92rem" data-i="wsub">Sweet revenge served fresh.</p>
-    <div class="mbtns">
-      <button class="mbtn pri" id="agn" type="button" data-i="agn">Play Again</button>
-      <button class="mbtn" id="wmnu" type="button" data-i="mnu">Menu</button>
+<div class="mod hide" id=winm role=dialog aria-modal=true>
+  <div class=mbox style=text-align:center>
+    <div class=wico id=wico>🏆</div>
+    <h2 id=wtxt style="margin:0 0 .45rem;font-size:1.55rem">Player 1 Wins!</h2>
+    <p style="margin:0 0 1.4rem;color:var(--mut);font-size:.92rem" data-i=wsub>Sweet revenge served fresh.</p>
+    <div class=mbtns>
+      <button class="mbtn pri" id=agn type=button data-i=agn>Play Again</button>
+      <button class=mbtn id=wmnu type=button data-i=mnu>Menu</button>
     </div>
   </div>
 </div>
 
 <script>
-const app="sorry",ls=localStorage,b=document.body,$=id=>document.getElementById(id),fx=$("fx"),ce=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+const app="sorry",ls=localStorage,b=document.body,$=id=>document.getElementById(id),fx=$("fx"),ce=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e},jGet=(k,d="{}")=>{try{return JSON.parse(ls.getItem(k)||d)}catch{return JSON.parse(d)}},sSet=(k,v)=>{try{ls.setItem(k,v)}catch{}};
 const pEl=(i,j)=>document.querySelector(`.pawn[data-k="${i}-${j}"]`);
 const tok=["bg","src","str","txt","mut","line","acc"],thms=["light","dark","mlt","mdk","burn","aura"];
 const defC=["#ff4b4b","#3b82f6","#4cc95b","#ffd166"],shpsL=["circle","square","triangle","hexagon"],defS=["circle","circle","circle","circle"];
-let cst=JSON.parse(ls.getItem("thm")||"{}"),langs=JSON.parse(ls.getItem("lang")||"{}");
-let cols=JSON.parse(ls.getItem("s_col")||"null")||[...defC];
-const rawS=JSON.parse(ls.getItem("s_shp")||"null");
+let cst=jGet("thm"),langs=jGet("lang");
+let cols=jGet("s_col","null")||[...defC];
+const rawS=jGet("s_shp","null");
 let shps=Array.isArray(rawS)&&rawS.length===4?rawS.map(s=>shpsL.includes(s)?s:"circle"):[...defS];
-let cfg={brd:false,...JSON.parse(ls.getItem("s_cfg")||"{}")};
+let cfg=jGet("s_cfg");
+const gBrd=ls.getItem("brd");
+cfg.brd=gBrd!==null?gBrd!=="false":(cfg.brd??true);
 let nPlr=2,nPwn=4,gMd="norm",st=null,selP=null,dsts=[],actx=null,busy=false,curT="mdk",curL="en",srgId=null,srgTm=null,srgLv=0,srgR=1;
 
 const tr={
-  en:{sub:"The classic game of sweet revenge, lightweight and ready for any machine.",new:"New Game",cnt:"Continue",set:"Settings",mode:"Mode",norm:"Normal",ser:"Serious",plrs:"Players",pwns:"Pawns per player",strt:"Start",thm:"Theme",lng:"Language",aur:"Aura Guardians",bdr:"Show Borders",noa:"Disable Animations",pcol:"Player Colors",pshp:"Pawn Shapes",cir:"Circle",sqr:"Square",tri:"Triangle",hex:"Hexagon",rst:"Reset",plr:"Player",pass:"Pass",tapD:"Draw a card",pick:"Pick a pawn to move",choi:"Make a choice.",nomv:"No valid moves",win:"Wins!",wsub:"Sweet revenge served fresh.",agn:"Play Again",mnu:"Menu"},
-  es:{sub:"El clásico juego de la dulce venganza, ligero y listo para cualquier PC.",new:"Nueva Partida",cnt:"Continuar",set:"Ajustes",mode:"Modo",norm:"Normal",ser:"Serio",plrs:"Jugadores",pwns:"Fichas por jugador",strt:"Comenzar",thm:"Tema",lng:"Idioma",aur:"Guardianes del Aura",bdr:"Mostrar bordes",noa:"Desactivar animaciones",pcol:"Colores de jugador",pshp:"Formas de fichas",cir:"Círculo",sqr:"Cuadrado",tri:"Triángulo",hex:"Hexágono",rst:"Restaurar",plr:"Jugador",pass:"Pasar",tapD:"Toma una carta",pick:"Elige una ficha",choi:"Decídete.",nomv:"Sin movimientos",win:"¡Gana!",wsub:"Dulce venganza recién servida.",agn:"Jugar de nuevo",mnu:"Menú"}
+  en:{sub:"The classic game of sweet revenge, lightweight and ready for any machine.",new:"New Game",cnt:"Continue",set:"Settings",cls:"Close",mode:"Mode",norm:"Normal",ser:"Serious",plrs:"Players",pwns:"Pawns per player",strt:"Start",thm:"Theme",lng:"Language",aur:"Aura Guardians",bdr:"Show Borders",noa:"Disable Animations",pcol:"Player Colors",pshp:"Pawn Shapes",cir:"Circle",sqr:"Square",tri:"Triangle",hex:"Hexagon",rst:"Reset",plr:"Player",pass:"Pass",tapD:"Draw a card",pick:"Pick a pawn to move",choi:"Make a choice.",nomv:"No valid moves",win:"Wins!",wsub:"Sweet revenge served fresh.",agn:"Play Again",mnu:"Menu"},
+  es:{sub:"El clásico juego de la dulce venganza, ligero y listo para cualquier PC.",new:"Nueva Partida",cnt:"Continuar",set:"Ajustes",cls:"Cerrar",mode:"Modo",norm:"Normal",ser:"Serio",plrs:"Jugadores",pwns:"Fichas por jugador",strt:"Comenzar",thm:"Tema",lng:"Idioma",aur:"Guardianes del Aura",bdr:"Mostrar bordes",noa:"Desactivar animaciones",pcol:"Colores de jugador",pshp:"Formas de fichas",cir:"Círculo",sqr:"Cuadrado",tri:"Triángulo",hex:"Hexágono",rst:"Restaurar",plr:"Jugador",pass:"Pasar",tapD:"Toma una carta",pick:"Elige una ficha",choi:"Decídete.",nomv:"Sin movimientos",win:"¡Gana!",wsub:"Dulce venganza recién servida.",agn:"Jugar de nuevo",mnu:"Menú"}
 };
 
 const shpK={circle:"cir",square:"sqr",triangle:"tri",hexagon:"hex"};
@@ -410,7 +409,7 @@ function shSvg(shp,col){
     :shp==="triangle"?`<polygon points="12,2.5 21.6,19.6 2.4,19.6" fill="${col}"/><polygon points="12,5.4 16.4,13.2 7.6,13.2" fill="#ffffff38" stroke="none"/>`
     :shp==="hexagon"?`<polygon points="12,2.2 20.5,7.1 20.5,16.9 12,21.8 3.5,16.9 3.5,7.1" fill="${col}"/><polygon points="12,4.4 18.2,8 18.2,11.6 5.8,11.6 5.8,8" fill="#ffffff33" stroke="none"/>`
     :`<circle cx="12" cy="12" r="9.5" fill="${col}"/><ellipse cx="9.6" cy="7.4" rx="4.2" ry="2.1" transform="rotate(-24 9.6 7.4)" fill="#ffffff66" stroke="none"/>`;
-  return `<svg viewBox="0 0 24 24">${g}</svg>`;
+  return`<svg viewBox="0 0 24 24">${g}</svg>`;
 }
 
 const noa=()=>b.classList.contains("noa"),spd=()=>b.classList.contains("aur")?.5:1,wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -450,7 +449,7 @@ function sfx(frq=520,dur=.08,typ="sine",vol=.16,del=0){
     o.type=typ;o.frequency.value=frq;
     g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
     o.connect(g);g.connect(actx.destination);o.start(t0);o.stop(t0+dur);
-  }catch(e){}
+  }catch{}
 }
 const mldy=()=>[523.25,659.25,783.99,1046.5].forEach((f,i)=>sfx(f,.22,"triangle",.18,i*.115*spd()));
 
@@ -571,25 +570,27 @@ function ptcs(){
 }
 
 const apBg=()=>!$("game").classList.contains("hide")&&st?(b.style.backgroundColor=`var(--p${st.tn+1})`):b.style.removeProperty("background-color");
-const svCfg=()=>{ls.setItem("s_cfg",JSON.stringify(cfg));b.classList.toggle("nob",!cfg.brd);$("sbrd").checked=!!cfg.brd};
+const svCfg=()=>{sSet("s_cfg",JSON.stringify(cfg));sSet("brd",String(!!cfg.brd));b.classList.toggle("nob",!cfg.brd);$("sbrd").checked=!!cfg.brd};
 
 function apShp(){
   shps.forEach((s,i)=>{const btn=$(`p${i+1}s`);if(btn)btn.innerHTML=`<span>P${i+1}</span><span class="sico">${shSvg(s,`var(--p${i+1})`)}</span><small>${t(shpK[s])}</small>`});
-  ls.setItem("s_shp",JSON.stringify(shps));rPrev();if(st)draw();
+  sSet("s_shp",JSON.stringify(shps));rPrev();if(st)draw();
 }
-function apCol(){cols.forEach((c,i)=>{b.style.setProperty(`--p${i+1}`,c);$(`p${i+1}c`).value=c});ls.setItem("s_col",JSON.stringify(cols));apShp();apBg()}
+function apCol(){cols.forEach((c,i)=>{b.style.setProperty(`--p${i+1}`,c);$(`p${i+1}c`).value=c});sSet("s_col",JSON.stringify(cols));apShp();apBg()}
 
 function opts(){
   const sel=$("sthm");sel.querySelectorAll('option[value^="own:"]').forEach(el=>el.remove());
   Object.entries(cst).forEach(([k,itm])=>sel.add(new Option(itm.name||k,`own:${k}`)));
 }
 function setT(v){
-  const own=v?.startsWith("own:")?cst[v.slice(4)]:null;
-  curT=own||thms.includes(v)?v:"mdk";b.dataset.t=own?"cst":curT;
+  const mapT={lgt:"light",drk:"dark",mlgt:"mlt",mln:"mdk",eyb:"burn","melon-light":"mlt","melon-dark":"mdk",eyeburn:"burn",melonlight:"mlt",melon:"mdk"},rK=mapT[v]||v||"mdk";
+  const own=rK.startsWith("own:")?cst[rK.slice(4)]:null,key=own||thms.includes(rK)?rK:"mdk";
+  b.dataset.t=own?"cst":key;
   tok.forEach(k=>{b.style.removeProperty(`--${k}`);if(own?.values?.[k])b.style.setProperty(`--${k}`,own.values[k])});
   b.style.removeProperty("--shd");
   if(own)b.style.setProperty("--shd",own.values?.shd?own.values.shd.replace(/^(-?\d+)\s+(-?\d+)\s+(\d+)\s+#?([0-9a-f]{8})$/i,"$1px $2px $3px #$4"):"0 14px 30px #00000059");
-  $("sthm").value=curT;$("delT").hidden=!own;ls.setItem("t",curT);apBg();
+  if(key!=="aura"){curT=key;$("sthm").value=curT;$("delT").hidden=!own;sSet("t",curT)}
+  apBg();
 }
 
 function lOpts(){
@@ -600,11 +601,12 @@ function setL(v){
   const own=v?.startsWith("own:")?langs[app]?.[v.slice(4)]:null,code=own?v.slice(4):(tr[v]?v:"en");
   curL=own?v:code;$("slng").value=curL;$("delL").hidden=!own;
   document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});
-  document.documentElement.lang=code;ls.setItem("lng",curL);apShp();
+  document.querySelectorAll("[data-t]").forEach(el=>{const lbl=t(el.dataset.t);el.title=lbl;if(el.hasAttribute("aria-label"))el.setAttribute("aria-label",lbl)});
+  document.documentElement.lang=code;sSet("lng",curL);apShp();
 }
 
-const setA=off=>{$("snoa").checked=!!off;b.classList.toggle("noa",!!off);ls.setItem("noa",String(!!off));ptcs()};
-const setAur=on=>{$("saur").checked=!!on;b.classList.toggle("aur",!!on);ls.setItem("aur",String(!!on));ptcs()};
+const setA=off=>{$("snoa").checked=!!off;b.classList.toggle("noa",!!off);sSet("noa",String(!!off));ptcs()};
+const setU=on=>{$("saur").checked=!!on;b.classList.toggle("aur",!!on);sSet("aur",String(!!on));ptcs()};
 const rPrev=()=>{const box=$("prev");if(box)box.innerHTML=Array.from({length:nPlr},(_,i)=>`<span class="pill"><span class="pdot">${shSvg(shps[i],`var(--p${i+1})`)}</span>P${i+1}</span>`).join("")};
 
 const sides=np=>np===2?[0,2]:np===3?[0,1,2]:[0,1,2,3];
@@ -625,7 +627,7 @@ function initG(np,nw,md=gMd){
   selP=null;dsts=[];busy=false;saveG();showG();
 }
 
-const saveG=()=>{st?ls.setItem("s_sav",JSON.stringify(st)):ls.removeItem("s_sav");$("bcnt").disabled=!ls.getItem("s_sav")};
+const saveG=()=>{st?sSet("s_sav",JSON.stringify(st)):ls.removeItem("s_sav");$("bcnt").disabled=!ls.getItem("s_sav")};
 const showG=()=>{$("menu").classList.add("hide");$("game").classList.remove("hide");$("hcnt").classList.remove("hide");apBg();draw()};
 const showM=()=>{$("game").classList.add("hide");$("hcnt").classList.add("hide");$("menu").classList.remove("hide");$("bcnt").disabled=!ls.getItem("s_sav");apBg()};
 
@@ -880,8 +882,8 @@ function draw(showH=null,popP=null){
 $("bnew").onclick=()=>{sfx(580,.07);rPrev();$("newm").classList.remove("hide")};
 $("clsn").onclick=()=>{sfx(440,.06);$("newm").classList.add("hide")};
 $("bcnt").onclick=()=>{
-  const raw=ls.getItem("s_sav");if(!raw)return;
-  st=JSON.parse(raw);st.md=st.md||"norm";st.cs=Array.isArray(st.cs)?st.cs:[];st.ci=typeof st.ci==="number"?st.ci:-1;
+  const raw=jGet("s_sav","null");if(!raw)return;
+  st=raw;st.md=st.md||"norm";st.cs=Array.isArray(st.cs)?st.cs:[];st.ci=typeof st.ci==="number"?st.ci:-1;
   syCfg(st.np,st.nw,st.md);st.nwC=false;busy=false;sfx(680,.09);showG();
 };
 [$("bset"),$("bgs")].forEach(el=>{el.onclick=()=>{sfx(580,.07);$("setm").classList.remove("hide")}});
@@ -912,9 +914,9 @@ $("mln").onchange=async e=>{
   const f=e.target.files?.[0];if(!f)return;
   const vals=pThm(await f.text());e.target.value="";if(!vals)return;
   const name=f.name.replace(/\.melon$/i,"")||"Theme",id=name.toLowerCase().replace(/[^a-z0-9_-]+/g,"-").replace(/^-|-$/g,"").slice(0,32)||"cst";
-  cst[id]={name,values:vals};ls.setItem("thm",JSON.stringify(cst));sfx(700,.08);opts();setT(`own:${id}`);
+  cst[id]={name,values:vals};sSet("thm",JSON.stringify(cst));sfx(700,.08);opts();setT(`own:${id}`);
 };
-$("delT").onclick=()=>{if(curT.startsWith("own:")){delete cst[curT.slice(4)];ls.setItem("thm",JSON.stringify(cst));sfx(420,.07);opts();setT("mdk")}};
+$("delT").onclick=()=>{if(curT.startsWith("own:")){delete cst[curT.slice(4)];sSet("thm",JSON.stringify(cst));sfx(420,.07);opts();setT("mdk")}};
 
 $("slng").onchange=e=>{sfx(580,.06);setL(e.target.value)};
 $("addL").onclick=()=>{sfx(600,.06);$("mlg").click()};
@@ -922,34 +924,36 @@ $("mlg").onchange=async e=>{
   const f=e.target.files?.[0];if(!f)return;
   const data=pMlg(await f.text());e.target.value="";
   const id=f.name.replace(/\.mlg$/i,"").replace(new RegExp(`^${app}-`,"i"),"")||"custom";
-  langs[app]=langs[app]||{};langs[app][id]={name:data.name||id,tr:data.tr};ls.setItem("lang",JSON.stringify(langs));sfx(700,.08);lOpts();setL(`own:${id}`);
+  langs[app]=langs[app]||{};langs[app][id]={name:data.name||id,tr:data.tr};sSet("lang",JSON.stringify(langs));sfx(700,.08);lOpts();setL(`own:${id}`);
 };
-$("delL").onclick=()=>{if(curL.startsWith("own:")){delete langs[app]?.[curL.slice(4)];ls.setItem("lang",JSON.stringify(langs));sfx(420,.07);lOpts();setL("en")}};
+$("delL").onclick=()=>{if(curL.startsWith("own:")){delete langs[app]?.[curL.slice(4)];sSet("lang",JSON.stringify(langs));sfx(420,.07);lOpts();setL("en")}};
 
-$("saur").onchange=e=>{sfx(e.target.checked?720:480,.07);setAur(e.target.checked)};
+$("saur").onchange=e=>{sfx(e.target.checked?720:480,.07);setU(e.target.checked)};
 $("sbrd").onchange=e=>{sfx(e.target.checked?620:480,.06);cfg.brd=e.target.checked;svCfg()};
 $("snoa").onchange=e=>{sfx(e.target.checked?480:640,.07);setA(e.target.checked)};
 
 window.onstorage=e=>{
-  if(e.key==="thm"){cst=JSON.parse(e.newValue||"{}");opts();setT(curT)}
+  if(e.key==="thm"){cst=jGet("thm");opts();setT(curT)}
   else if(e.key==="t"&&e.newValue)setT(e.newValue);
-  else if(e.key==="lang"){langs=JSON.parse(e.newValue||"{}");lOpts();setL(curL)}
+  else if(e.key==="lang"){langs=jGet("lang");lOpts();setL(curL)}
   else if(e.key==="lng"&&e.newValue)setL(e.newValue);
+  else if(e.key==="brd"&&e.newValue!==null){cfg.brd=e.newValue!=="false";svCfg()}
   else if(e.key==="noa"&&e.newValue!==null)setA(e.newValue==="true");
-  else if(e.key==="aur"&&e.newValue!==null)setAur(e.newValue==="true");
+  else if(e.key==="aur"&&e.newValue!==null)setU(e.newValue==="true");
 };
 
 window.onkeydown=e=>{
   if(e.key==="Escape"){
     if(!$("newm").classList.contains("hide")){sfx(440,.06);return $("newm").classList.add("hide")}
     if(!$("setm").classList.contains("hide")){sfx(440,.06);return $("setm").classList.add("hide")}
+    if(!$("winm").classList.contains("hide")){sfx(440,.06);$("winm").classList.add("hide");return showM()}
   }
   if(!st||$("game").classList.contains("hide")||busy)return;
   if(e.code==="Space"&&st.cd===null&&!st.cs.length){e.preventDefault();drwCd()}
   if(st.md==="ser"&&st.cs.length&&["Digit1","Digit2","Digit3"].includes(e.code))pkCd(Number(e.code.slice(5))-1);
 };
 
-opts();lOpts();svCfg();apCol();setT(ls.getItem("t")||"mdk");setL(ls.getItem("lng")||"en");setAur(ls.getItem("aur")==="true");setA(ls.getItem("noa")==="true");$("bcnt").disabled=!ls.getItem("s_sav");
+opts();lOpts();svCfg();apCol();setT(ls.getItem("t")||"mdk");setL(ls.getItem("lng")||"en");setU(ls.getItem("aur")==="true");setA(ls.getItem("noa")==="true");$("bcnt").disabled=!ls.getItem("s_sav");
 </script>
 </body>
 </html>
